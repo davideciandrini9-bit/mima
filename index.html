@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MIMA! – Maschi contro Femmine</title>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+
+:root{--bg:#0d0b1f;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--txt:#f4f1ff;--mut:#a59fc9;--a:#ff4d6d;--b:#2ee6d6;--gold:#ffd23f;--ok:#3ddc84;--ko:#ff5c5c}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
+body{font-family:Outfit,system-ui,sans-serif;color:var(--txt);background:radial-gradient(1200px 600px at 10% -10%,#3b1d6e 0,transparent 60%),radial-gradient(900px 500px at 110% 10%,#0f4c5c 0,transparent 55%),var(--bg);background-attachment:fixed;min-height:100vh;padding:calc(env(safe-area-inset-top) + 16px) 14px calc(env(safe-area-inset-bottom) + 28px)}
+.wrap{max-width:560px;margin:0 auto}
+h1{font-family:Bungee;font-size:58px;line-height:1;text-align:center;background:linear-gradient(90deg,var(--a),var(--gold),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:2px;margin-top:6px}
+.sub{text-align:center;color:var(--mut);margin:6px 0 20px;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:14px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.lbl{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--mut);font-weight:800;margin-bottom:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+input.p{width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--txt);font:600 16px Outfit,sans-serif;outline:none}
+input.p:focus{border-color:var(--gold)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:16px;border:0;border-radius:18px;font:800 18px Outfit,sans-serif;color:#1a1033;background:linear-gradient(135deg,var(--gold),#ff9f1c);cursor:pointer;box-shadow:0 8px 24px rgba(255,170,30,.25);transition:transform .1s,opacity .2s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:rgba(255,255,255,.08);color:var(--txt);box-shadow:none;border:1px solid var(--line)}
+.btn.ok{background:linear-gradient(135deg,#3ddc84,#1fae63);color:#062814;box-shadow:0 8px 24px rgba(61,220,132,.25)}
+.btn.ko{background:linear-gradient(135deg,#ff6b6b,#d62f4b);color:#fff;box-shadow:0 8px 24px rgba(255,92,92,.25)}
+.btn.go{background:linear-gradient(135deg,#a855f7,#6366f1);color:#fff;box-shadow:0 8px 24px rgba(130,90,250,.35);font-size:22px;padding:20px}
+.btn.sm{padding:11px 10px;font-size:14px;border-radius:13px}
+.row{display:flex;gap:10px;margin-top:10px}.row>*{flex:1}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:9px 15px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);font:600 15px Outfit,sans-serif;cursor:pointer;color:var(--txt)}
+.chip.on{background:var(--txt);color:#1a1033}
+.score{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.team{border-radius:20px;padding:12px 14px;border:2px solid var(--line);background:var(--card);transition:.3s;position:relative;overflow:hidden}
+.team.A{--c:var(--a)}.team.B{--c:var(--b)}
+.team.active{border-color:var(--c);box-shadow:0 0 28px color-mix(in srgb,var(--c) 45%,transparent)}
+.team .nm{font-weight:800;color:var(--c);font-size:15px}
+.team .pts{font-family:Bungee;font-size:42px;line-height:1.1}
+.team .mem{font-size:12px;color:var(--mut);line-height:1.35}
+.team .bar{position:absolute;left:0;bottom:0;height:4px;background:var(--c);transition:width .5s}
+.who{font-family:Bungee;font-size:26px;color:var(--c);text-align:center;margin-bottom:12px}
+.mode{display:flex;align-items:center;justify-content:center;gap:12px;margin:4px 0 14px}
+.mode .n{font-family:Bungee;font-size:54px;line-height:1;background:linear-gradient(135deg,var(--gold),#ff9f1c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mode .t{font-weight:800;font-size:18px;line-height:1.15}
+.mode .t small{display:block;color:var(--mut);font-weight:600;font-size:13px}
+.people{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.people .lbl{margin-bottom:6px}
+.pc{display:inline-block;padding:7px 12px;border-radius:999px;margin:0 6px 6px 0;font-weight:800;font-size:15px}
+.pc.m{background:var(--c);color:#14092b}
+.pc.g{border:1.5px solid var(--c);color:var(--txt)}
+.word{position:relative;border-radius:18px;padding:22px 16px;text-align:center;background:linear-gradient(135deg,rgba(168,85,247,.25),rgba(46,230,214,.15));border:1px solid rgba(255,255,255,.18);cursor:pointer;user-select:none;-webkit-user-select:none;min-height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.word .w{font-weight:800;font-size:25px;line-height:1.2;transition:filter .25s}
+.word.hid .w{filter:blur(13px)}
+.word .hint{font-size:13px;color:var(--mut);font-weight:600}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:14px;border-radius:16px;border:1.5px solid var(--line);background:rgba(255,255,255,.05);color:var(--txt);font:700 17px Outfit,sans-serif;line-height:1.25;cursor:pointer;transition:.15s}
+.opt.multi .rd{border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;color:#1a1033;font-weight:800}
+.opt.multi.on .rd{background:var(--gold)}
+.opt .rd{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--mut)}
+.opt.on{border-color:var(--gold);background:linear-gradient(135deg,rgba(255,210,63,.18),rgba(168,85,247,.18));box-shadow:0 0 18px rgba(255,210,63,.2)}
+.opt.on .rd{border-color:var(--gold);background:radial-gradient(circle,var(--gold) 45%,transparent 50%)}
+.badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1.5px;padding:4px 9px;border-radius:999px;background:var(--gold);color:#1a1033}
+.timer{position:relative;width:220px;height:220px;margin:6px auto 12px}
+.timer svg{transform:rotate(-90deg)}
+.timer .num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:Bungee;font-size:70px}
+.timer.warn .num{color:var(--ko);animation:pulse 1s infinite}
+.timer.paused .num{opacity:.45}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.timeup{text-align:center;font-family:Bungee;font-size:44px;color:var(--ko);animation:shake .5s 3}
+@keyframes shake{25%{transform:translateX(-8px) rotate(-3deg)}75%{transform:translateX(8px) rotate(3deg)}}
+.dice{font-family:Bungee;font-size:110px;text-align:center;line-height:1.1;animation:spin .25s linear infinite;color:var(--gold)}
+@keyframes spin{50%{transform:scale(1.15) rotate(10deg)}}
+.bottom{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
+.hist{font-size:14px}
+.hist div{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.hist div:last-child{border:0}
+.hist .pl{font-weight:800}.hist .plus{color:var(--ok)}.hist .minus{color:var(--ko)}
+.hist .it{color:var(--mut);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tcard{border-radius:22px;padding:18px;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 10%,transparent);margin-bottom:14px}
+.tcard h2{font-family:Bungee;font-size:28px;color:var(--c);margin-bottom:10px}
+.tcard .mbr{display:inline-block;padding:9px 14px;margin:0 8px 8px 0;border-radius:14px;background:rgba(255,255,255,.08);font-weight:800;font-size:18px;opacity:0;animation:pop .45s forwards}
+@keyframes pop{from{opacity:0;transform:scale(.4) translateY(10px)}to{opacity:1;transform:none}}
+.modal{position:fixed;inset:0;background:rgba(5,3,15,.75);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;z-index:50;padding:14px}
+.sheet{background:#1a1636;border:1px solid var(--line);border-radius:24px;padding:20px;width:100%;max-width:560px;max-height:86vh;overflow:auto;animation:up .25s}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet h3{font-family:Bungee;font-size:24px;margin-bottom:12px}
+.rules li{list-style:none;padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:12px;font-size:16px;line-height:1.35}
+.rules li b{display:block}
+.rules li span.e{font-size:24px;line-height:1}
+.toast{position:fixed;left:50%;top:22%;transform:translate(-50%,-50%);font-family:Bungee;font-size:64px;z-index:60;pointer-events:none;animation:toast 1.3s forwards;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+@keyframes toast{0%{opacity:0;transform:translate(-50%,-30%) scale(.5)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-80%) scale(1)}}
+.flash{position:fixed;inset:0;background:var(--ko);z-index:40;pointer-events:none;animation:flash 1.5s}
+@keyframes flash{0%,40%,80%{opacity:.45}20%,60%,100%{opacity:0}}
+.conf{position:fixed;top:-20px;width:10px;height:16px;z-index:45;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.win{text-align:center}
+.win .tr{font-size:90px}
+.win h2{font-family:Bungee;font-size:34px;margin:6px 0}
+.adj{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0}
+.adj .btn{width:52px}
+.note{font-size:13px;color:var(--mut);text-align:center;margin-top:10px}
+
+.tcard .tn{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.tcard .tn span{font-size:30px}
+.tcard .tn input{font-family:Bungee;font-size:20px;color:var(--c)}
+.bottom{grid-template-columns:repeat(4,1fr)}
+.bottom .btn{flex-direction:column;gap:2px;font-size:13px;padding:10px 4px}
+.bottom .btn i{font-style:normal;font-size:19px}
+.btn[disabled]{opacity:.35;pointer-events:none}
+.hrow{display:flex;flex-direction:column;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.hrow .ht{font-size:14px;line-height:1.35}
+.hrow .ht .it{color:var(--mut)}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;padding:9px 0;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--txt);font:800 15px Outfit,sans-serif;cursor:pointer}
+.seg button.on.ok{background:var(--ok);color:#062814;border-color:var(--ok)}
+.seg button.on.ko{background:var(--ko);color:#fff;border-color:var(--ko)}
+.seg button.on.vd{background:var(--mut);color:#14092b;border-color:var(--mut)}
+.seg button.del{flex:.7}
+.seg button.del.sure{background:var(--ko);color:#fff;flex:1.6}
+.game{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.game:last-child{border:0}
+.game .d{color:var(--mut);font-size:12px}
+.game .x{background:none;border:0;color:var(--mut);font-size:18px;cursor:pointer;padding:4px 8px}
+.pill{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);transform:translateX(-50%);background:#f4f1ff;color:#1a1033;font-weight:800;padding:11px 18px;border-radius:999px;z-index:70;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:pill 2.2s forwards;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+@keyframes pill{0%{opacity:0;transform:translate(-50%,20px)}10%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+.mini{font-size:13px;color:var(--mut);font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div id="layer"></div>
+<script>
+/* ================= POOL DI MIMATE (tutte nuove) ================= */
+const P1=`Vigile che dirige il traffico in mezzo a un incrocio impazzito
+Nonna che ti riempie il piatto mentre dici di no
+Tifoso che esulta per un gol annullato dal VAR
+Cameriere al mare che porta sei granite su un vassoio
+Ragazzo che rientra alle quattro e trova la mamma sveglia in cucina
+Bagnino che fischia a uno che è andato oltre le boe
+Pizzaiolo che fa girare l'impasto e se lo ritrova in testa
+Uno che parcheggia in retromarcia con tutto il bar che guarda
+Uno che cerca le chiavi della macchina in tutte le tasche
+Uno che prova a farsi sentire al bar affollato per ordinare
+Uno in coda alle Poste che vede uno passargli davanti
+Uno che si addormenta in treno e perde la fermata
+Uno che entra in mare a maggio e l'acqua è gelida
+Uno sulla sdraio che si gira e si è scottato a metà
+Uno che mangia una piadina e gli cola tutto addosso
+Uno che apre il cartone della pizza e scopre che manca una fetta
+Uno che sbatte il mignolo del piede contro il comodino
+Uno che pesta un Lego di notte a piedi nudi
+Uno che prova a chiudere la valigia sedendocisi sopra
+Uno che monta un mobile e gli avanzano tre viti
+Uno che cerca il segnale salendo sulla sedia
+Uno che ammazza una zanzara al buio e accende la luce
+Uno che trattiene uno starnuto durante un minuto di silenzio
+Uno che ride a un funerale e non riesce a smettere
+Uno che si accorge di avere la patta aperta in riunione
+Uno che saluta qualcuno che in realtà salutava un altro
+Uno che finge di parlare al telefono per non fermarsi
+Uno che spinge la porta con scritto "tirare"
+Uno che inciampa e fa finta di correre
+Uno che si siede e la sedia si rompe
+Uno che prova a fare la ruota a quarant'anni
+Uno che balla il liscio alla sagra con la nonna
+Uno che canta a Sanremo e dimentica il testo
+Uno che vince al Gratta e Vinci e sviene
+Uno che scivola sul pavimento appena lavato
+Uno che si brucia la lingua col caffè del bar
+Uno che assaggia il peperoncino calabrese
+Uno che si sporca la camicia bianca col sugo
+Uno che prova a mangiare gli spaghetti senza schizzare
+Uno che apre lo spumante e il tappo colpisce il lampadario
+Uno che fa la ceretta per la prima volta
+Uno che si taglia i capelli da solo davanti allo specchio
+Uno che si prova i jeans di quando aveva vent'anni
+Uno che si pesa dopo il pranzo di Natale
+Uno che fa la prima lezione di spinning
+Uno che corre la maratona e si ferma a un metro dal traguardo
+Uno che fa le flessioni e il cane gli sale addosso
+Uno che va sui pattini per la prima volta
+Uno che si butta dal trampolino e fa una panciata
+Uno che fa surf e non riesce mai ad alzarsi
+Uno che scia e perde uno sci in discesa
+Uno sullo skilift che non riesce a sganciarsi
+Uno che pesca e prende un'alga
+Uno che fa il bagno e si ritrova una medusa vicino
+Uno che si addormenta sotto l'ombrellone e la marea sale
+Uno che porta a spasso un cane enorme che lo trascina
+Uno che prova a fare il bagno al gatto
+Uno che insegue un piccione che gli ha rubato il panino
+Uno che scappa da una vespa in spiaggia
+Uno che cerca di prendere al volo un'aragosta
+Uno che guida il motorino sotto la pioggia
+Uno che fa benzina e non trova il tappo
+Uno che cerca la macchina in un parcheggio enorme
+Uno che sbaglia uscita in autostrada e si dispera
+Uno che sale sul tram al volo e le porte gli si chiudono addosso
+Uno in aereo che non riesce a mettere il bagaglio sopra
+Uno che vede la sua valigia uscire aperta dal nastro
+Uno che passa sotto il metal detector e suona tutto
+Uno che dorme in aereo e sbava sul vicino
+Uno che litiga col navigatore
+Pescatore che tira su un pesce enorme e cade in acqua
+Chef stellato che mette tre piselli al centro del piatto
+Cameriere che stappa il vino e lo assaggia lui
+Barista che fa la schiuma del cappuccino a forma di cuore
+Parrucchiere che sbaglia il taglio e nasconde le forbici
+Dentista che non riesce a togliere un dente
+Idraulico che ripara un tubo e si allaga tutto
+Elettricista che prende la scossa
+Muratore che fischia a una ragazza e cade dall'impalcatura
+Postino inseguito da un chihuahua
+Prete che si addormenta durante l'omelia
+Maestra che sente il gesso stridere sulla lavagna
+Arbitro che dà un rigore e viene circondato dai giocatori
+Portiere che para il rigore e esulta troppo presto
+Ciclista che scatta in salita e scoppia
+Pilota di Formula 1 che fa il pit stop più lungo della storia
+Pugile suonato che saluta il pubblico sbagliato
+Sollevatore di pesi che si strappa i pantaloni
+Ballerina di danza classica che va in punta di piedi sui sassi
+Mimo di strada che non riceve neanche una moneta
+Statua vivente che non resiste al prurito al naso
+Equilibrista sul filo che viene punto da un'ape
+Giocoliere a cui cadono tutte le palline
+Domatore che mette la testa in bocca al leone
+Mago che tira fuori il coniglio e lo morde
+Babbo Natale incastrato nel camino
+La Befana che si schianta con la scopa
+Fantasma che prova a spaventare ma è timido
+Vampiro che si sveglia all'alba
+Zombie che va a fare la spesa
+Robot che si scarica mentre balla
+Astronauta che cerca di bere nello spazio
+Supereroe che non riesce a infilarsi il costume
+Cowboy che sale a cavallo e cade dall'altra parte
+Faraone che esce dal sarcofago dopo tremila anni
+Cavernicolo che scopre il fuoco e si brucia
+Gladiatore che vede il leone e cambia idea
+Pinocchio a cui cresce il naso a ogni bugia
+Gatto che butta giù i bicchieri dal tavolo
+Gatto che vede un cetriolo e salta
+Cane che sente aprire la scatola dei biscotti
+Cane che si morde la coda
+Pinguino che cammina sul ghiaccio
+Gallina che fa l'uovo con fatica
+Struzzo che nasconde la testa
+Polpo che prova a vestirsi
+Scimmia che si spulcia allo zoo
+Bradipo che fa una gara di velocità
+Giraffa che beve dalla pozza
+Elefante che ha paura del topo
+Fenicottero che dorme su una zampa
+Canguro che fa la boxe
+Camaleonte che sbaglia colore
+★Avere la testa fra le nuvole
+★Fare il passo più lungo della gamba
+★Prendere fischi per fiaschi
+★Avere le mani bucate
+★Cercare un ago in un pagliaio
+★Essere al settimo cielo
+★Tirare la cinghia
+★Fare orecchie da mercante
+★Mettere il carro davanti ai buoi
+★Rompere le uova nel paniere
+★Non vedere l'ora
+★Avere la luna storta
+★Il pesce d'aprile
+★La crisi di mezza età
+★Il colpo di fulmine
+★L'ora legale
+★Il cambio di stagione nell'armadio
+★Il Ferragosto in autostrada
+★Il caldo afoso di luglio
+★La nebbia in pianura
+★La pennichella dopo pranzo
+★Il dopo sbornia
+★La paura del dentista
+★Il terremoto`;
+
+const P2=`Vigile che multa uno che giura di essersi fermato un minuto
+Nonna che pizzica la guancia al nipote che scappa
+Mamma che sveglia il figlio per la scuola e lui non si alza
+Papà che insegna al figlio ad andare in bici senza rotelle
+Suocera che assaggia il sugo della nuora e storce il naso
+Coppia che litiga su chi deve guidare al ritorno dalla cena
+Fidanzati che si fanno il selfie e lui chiude sempre gli occhi
+Lui che chiede la mano e lei scappa
+Due vicini di ombrellone che litigano per la sdraio
+Due in coda all'autogrill che vogliono l'ultimo panino
+Due in macchina che cantano a squarciagola in autostrada
+Due vicini di posto in aereo che si contendono il bracciolo
+Due che portano un divano su per le scale strette
+Due che piegano un lenzuolo matrimoniale
+Due che si passano un neonato che piange
+Due che montano una tenda nel vento
+Due che giocano a briscola e uno bara
+Due anziani al bar che giocano a carte e litigano
+Due che fanno braccio di ferro al bar
+Due che ballano il tango e si pestano i piedi
+Due che fanno la gara a chi resiste senza ridere
+Due che fanno la battaglia di cuscini
+Due che si scontrano girando l'angolo e cadono le buste
+Due che si salutano e scoprono di non conoscersi
+Due che spingono la macchina in salita
+Due in tandem e quello dietro non pedala
+Due in pedalò al largo che si accorgono di non avere più forze
+Due sullo stesso slittino che si ribalta
+Barbiere che fa la barba a un cliente che non sta fermo
+Dentista e paziente che morde
+Infermiera che fa la puntura a uno che ha paura degli aghi
+Medico che controlla i riflessi col martelletto
+Parrucchiera che fa la piega a una cliente che chiacchiera troppo
+Tatuatore e cliente che non sopporta il dolore
+Massaggiatore e cliente che soffre il solletico
+Istruttore di guida con l'allievo che sbaglia tutto
+Istruttore di sci con l'allievo che va dritto
+Personal trainer che sprona uno che fa gli addominali
+Maestro di karate con l'allievo goffo
+Allenatore che grida istruzioni al portiere
+Rigore: chi tira e il portiere
+Pugili sul ring con l'arbitro che li separa
+Partita a ping pong velocissima
+Partita a scacchi in cui uno perde la pazienza
+Cameriere che versa il vino e il cliente lo rimanda indietro
+Cliente indeciso dal gelataio con la fila dietro
+Commesso che chiude la zip di un vestito troppo stretto
+Venditore di auto che convince un cliente scettico
+Venditore ambulante che insegue un turista in spiaggia
+Fotografo di matrimoni e sposa che non sorride mai
+Pittore e modella che non sta ferma
+Giornalista che intervista un calciatore dopo la partita
+Poliziotto che fa l'alcol test a uno che barcolla
+Ladro e guardia notturna che si addormenta
+Due ladri che aprono una cassaforte
+Due spie che si passano un messaggio segreto
+Detective che interroga un sospettato che suda
+Contadino che munge una mucca che scalcia
+Pescatore e pesce che si dimena all'amo
+Pastore e pecora che scappa sempre
+Padrone che addestra un cane testardo
+Cane che riporta la pallina e non la molla
+Gatto e topo che si inseguono
+Domatore e leone che non obbedisce
+Cowboy e cavallo imbizzarrito
+Fantino e cavallo che si rifiuta di saltare
+Mago che sega in due l'assistente
+Ipnotizzatore che convince uno di essere una gallina
+Burattinaio e burattino che si ribella
+Ventriloquo e pupazzo che dice cose imbarazzanti
+Chirurgo e assistente che passa gli attrezzi sbagliati
+Scienziato e mostro che si sveglia
+Archeologo che apre il sarcofago e la mummia esce
+Vampiro che morde una vittima che si difende con l'aglio
+Babbo Natale con un bambino sulle ginocchia che piange
+Biancaneve e la strega con la mela
+Cappuccetto Rosso e il lupo travestito da nonna
+Geppetto che costruisce Pinocchio
+Romeo che canta sotto il balcone di Giulietta
+Lilli e il Vagabondo con gli spaghetti
+Due astronauti che camminano sulla Luna
+Due naufraghi che vedono una nave
+Due sub che si parlano a gesti e non si capiscono
+Due alpinisti in cordata
+Due bambini che si contendono l'altalena
+Uno che fa lo specchio dell'altro
+Gemelli che si muovono in perfetta sincronia
+Uno che dorme e l'altro gli disegna i baffi
+★Domanda e risposta
+★Calamita e chiodo
+★Lucchetto e chiave
+★Ago e filo
+★Spina e presa
+★Fulmine e tuono
+★Martello e chiodo
+★Ombrello e vento
+★Sole e luna che si danno il cambio
+★Buio e luce`;
+
+const P3=`Matrimonio al sud con la nonna che balla la tarantella
+Pranzo della domenica con il nonno che si addormenta a tavola
+Cena di Natale con il cugino che parla solo di politica
+Famiglia al mare con l'ombrellone che vola via
+Famiglia in macchina col bambino che chiede "quanto manca?"
+Foto di famiglia con l'autoscatto
+Due genitori e il figlio che rientra tardi di nascosto
+Sposi e prete che sbaglia i nomi
+Lui, lei e la suocera che si siede in mezzo
+Tre amici al bar che commentano la partita
+Tre tifosi allo stadio al gol all'ultimo minuto
+Rigore: tiratore, portiere e arbitro che fa ripetere
+Allenatore, calciatore e arbitro che lo espelle
+Tre amici che spingono la macchina e la superano
+Tre che montano una tenda che vola via
+Tre in un ascensore bloccato
+Tre in macchina all'autolavaggio col finestrino aperto
+Tre sulle montagne russe al giro della morte
+Tre in canoa nelle rapide
+Tre in gondola e il gondoliere che canta
+Tre turisti che si perdono a Venezia
+Tre che fanno la piramide umana in spiaggia
+Tre che ballano la macarena al villaggio
+Trenino di Capodanno
+Gara di limbo in spiaggia
+Partita a Twister
+Corsa coi sacchi alla sagra
+Tiro alla fune con uno che molla
+Staffetta col testimone che cade
+Bob a tre che sbaglia la partenza
+Pit stop in Formula 1
+Due rapinatori e la vecchietta che li picchia con la borsa
+Due poliziotti e un ladro che scappa sui tetti
+Interrogatorio col poliziotto buono e quello cattivo
+Dentista, assistente e paziente che morde entrambi
+Sala parto con il papà che sviene
+Pronto soccorso con un paziente con la pentola in testa
+Veterinario, padrone e cane che non vuole la puntura
+Professore, studente che copia e compagno che suggerisce
+Cameriere, cliente e cuoco che urla dalla cucina
+Commessa, cliente e marito che aspetta sbuffando
+Hostess, passeggero che ha paura e pilota in turbolenza
+Vigile, ciclista e pedone col telefono
+Fotografo, sposa e suocera che si mette sempre in mezzo
+Barbiere, cliente e bambino che gioca con le forbici
+Telegiornale con il conduttore, l'inviato e il meteo
+Quiz in TV con il conduttore e due concorrenti
+Talent show con un concorrente stonato e due giudici
+Concerto con cantante, chitarrista e fan che sale sul palco
+Orchestra con direttore, violinista e uno ai piatti
+Mago, assistente e volontario che sparisce davvero
+Circo con domatore, leone e pagliaccio
+Tre porcellini e il lupo che soffia
+Cappuccetto Rosso, il lupo e il cacciatore
+Biancaneve e due nani che vanno al lavoro
+Babbo Natale, la renna e un elfo
+I Re Magi che seguono la stella
+Robin Hood che deruba un ricco davanti allo sceriffo
+I tre moschettieri contro una guardia
+Vampiro, vittima e cacciatore di vampiri
+Due zombie che inseguono un sopravvissuto
+Alieno che rapisce una mucca davanti al contadino
+Tre astronauti che sbarcano su Marte
+Tre traslocatori con un pianoforte su per le scale
+Tre pompieri con un idrante che impazzisce
+★Semaforo rosso, giallo e verde
+★Sasso, carta e forbice
+★Passato, presente e futuro
+★Le tre scimmie: non vedo, non sento, non parlo
+★Vulcano che erutta e paese che scappa
+★Il ciclo dell'acqua
+★Lancette dell'orologio
+★Popcorn che scoppiano in padella`;
+
+const POOL={1:P1,2:P2,3:P3};
+for(const k in POOL)POOL[k]=POOL[k].split("\n").map(s=>s.trim()).filter(Boolean);
+
+/* ================= STATO ================= */
+const KEY="mima-mvf-v2";const POOLV=4;
+const DEFT=[["Davide","Gabri","Matti","Filo"],["Fabi","Samantha","Alice"]];
+const DEFN=[["🦍","Maschi"],["👑","Femmine"]];
+const PTS={ok:2,ko:-1,void:0};
+const MNAME={1:"Mimo solista",2:"Mimo in coppia",3:"Mimo a tre"};
+const NOPT=7,NMIN=2,SLOTS=8;
+let S=load()||fresh(),rolling=false,iv=null,modal=null,lastSec=null,delSure=null;
+
+function fresh(){return{poolv:POOLV,phase:"setup",teams:DEFT.map(t=>t.slice()),tn:DEFN.map(t=>t.slice()),adj:[0,0],turnTeam:0,hist:[],used:{1:[],2:[],3:[]},set:{dur:60,target:0},turn:null,paused:false,games:[],gid:null}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.phase){const t=s.turn;if(t&&t.status==="running")t.status="paused";if(t&&t.status==="countdown"){t.status="ready";t.drawn=!!t.item}if(t&&!t.picked)s.turn=null;if(s.turn&&!s.turn.seen)s.turn.seen=s.turn.opts.slice();s.games=s.games||[];if(s.poolv!==POOLV){s.used={1:[],2:[],3:[]};s.poolv=POOLV;if(s.turn&&!s.turn.drawn)s.turn=null}return s}}catch(e){}return null}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const col=i=>i?"var(--b)":"var(--a)";
+const score=i=>S.adj[i]+S.hist.filter(h=>h.team===i).reduce((a,h)=>a+PTS[h.res],0);
+const cnt=n=>S.hist.filter(h=>h.res!=="void"&&h.mimers.includes(n)).length;
+const tname=i=>`${S.tn[i][0]} ${esc(S.tn[i][1])}`;
+const strip=s=>s.replace(/^★/,"");
+
+/* ================= AUDIO ================= */
+let AC;
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==="suspended")AC.resume().catch(()=>{});return AC}
+function beep(f,d,w=0,type="square",vol=.2){const a=ac();if(!a)return;try{const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+w;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.03)}catch(e){}}
+function alarm(){for(let i=0;i<8;i++){beep(988,.16,i*.26,"square",.32);beep(740,.16,i*.26+.13,"square",.32)}try{navigator.vibrate&&navigator.vibrate([400,150,400,150,600])}catch(e){}}
+function sOk(){[523,659,784,1047,1319].forEach((f,i)=>beep(f,.16,i*.08,"triangle",.32))}
+function sKo(){beep(330,.25,0,"sawtooth",.22);beep(220,.45,.22,"sawtooth",.22)}
+function sGo(){beep(660,.12,0,"triangle",.3);beep(660,.12,.25,"triangle",.3);beep(1320,.35,.5,"triangle",.35)}
+function sClick(){beep(800,.05,0,"triangle",.15)}
+
+/* ================= LOGICA ================= */
+function pickOpts(m,n,excl=[]){let left=POOL[m].filter(x=>!S.used[m].includes(x)&&!excl.includes(x));
+  if(left.length<n){S.used[m]=[];left=POOL[m].filter(x=>!excl.includes(x));if(left.length<n)left=POOL[m].slice()}
+  return shuffle(left.slice()).slice(0,n)}
+function makeTurn(){
+  const team=S.teams[S.turnTeam];const modes=[1,2,3].filter(m=>m<team.length);
+  const mode=modes[Math.floor(Math.random()*modes.length)];
+  const order=shuffle(team.slice()).sort((x,y)=>cnt(x)-cnt(y));
+  const o=pickOpts(mode,NOPT);
+  S.turn={mode,mimers:order.slice(0,mode),guessers:order.slice(mode),opts:o,seen:o.slice(),picked:[],drawn:false,item:"",status:"ready",remaining:S.set.dur,show:false};
+}
+function stopTimer(){if(iv){clearInterval(iv);iv=null}}
+function startTimer(){
+  const t=S.turn;t.status="running";t.endAt=Date.now()+t.remaining*1000;t.show=false;lastSec=Math.ceil(t.remaining);
+  stopTimer();iv=setInterval(()=>{
+    if(S.turn!==t){stopTimer();return}
+    t.remaining=Math.max(0,(t.endAt-Date.now())/1000);
+    const s=Math.ceil(t.remaining);
+    if(s!==lastSec){lastSec=s;if(s<=10&&s>0)beep(s<=3?1500:1100,.06,0,"square",.18)}
+    if(t.remaining<=0){stopTimer();t.status="timeup";alarm();flash();save();render();return}
+    updTimer();
+  },100);
+}
+function resolve(ok){
+  const t=S.turn;if(!t)return;stopTimer();
+  const team=S.turnTeam;
+  S.hist.push({id:Date.now()+Math.random(),team,mode:t.mode,mimers:t.mimers,guessers:t.guessers,item:t.item,res:ok?"ok":"ko"});
+  if(!S.used[t.mode].includes(t.item))S.used[t.mode].push(t.item);
+  S.turn=null;S.turnTeam=1-team;
+  toast(ok?"+2":"−1",ok?"var(--ok)":"var(--ko)");ok?sOk():sKo();if(ok)confetti(40);
+  const a=score(0),b=score(1);
+  if(S.set.target>0&&S.hist.filter(h=>h.team===0).length===S.hist.filter(h=>h.team===1).length&&Math.max(a,b)>=S.set.target&&a!==b){save();endGame();return}
+  save();render();
+}
+function saveGame(){
+  if(!S.hist.length&&!S.adj[0]&&!S.adj[1])return;
+  if(!S.gid)S.gid=Date.now();
+  const g={id:S.gid,tn:S.tn.map(x=>x.slice()),scores:[score(0),score(1)],turns:S.hist.length,
+    date:new Date().toLocaleString("it-IT",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})};
+  const i=S.games.findIndex(x=>x.id===S.gid);
+  if(i>=0){g.date=S.games[i].date;S.games[i]=g}else S.games.unshift(g);
+  S.games=S.games.slice(0,40);
+}
+function endGame(){stopTimer();S.turn=null;S.phase="end";S.paused=false;saveGame();save();render();setTimeout(()=>confetti(140),200)}
+function newRound(){S.hist=[];S.adj=[0,0];S.turn=null;S.gid=null;S.paused=false;S.turnTeam=Math.random()<.5?0:1}
+function syncInputs(){
+  document.querySelectorAll("input.tname").forEach(i=>{const t=+i.dataset.t;if(i.value.trim())S.tn[t][1]=i.value.trim()});
+  [0,1].forEach(t=>{const v=[...document.querySelectorAll(`input.pl[data-t="${t}"]`)].map(i=>i.value.trim()).filter(Boolean);if(document.querySelector(`input.pl[data-t="${t}"]`))S.teams[t]=v});
+}
+
+/* ================= AZIONI ================= */
+const A={
+  setDur(v){syncInputs();S.set.dur=v;if(S.turn&&S.turn.status==="ready")S.turn.remaining=v;save();render()},
+  setTarget(v){syncInputs();S.set.target=v;save();render()},
+  start(){ac();syncInputs();
+    const all=S.teams[0].concat(S.teams[1]);
+    if(S.teams[0].length<2||S.teams[1].length<2){alertBox("Ogni squadra deve avere almeno 2 giocatori.");return}
+    if(new Set(all.map(x=>x.toLowerCase())).size!==all.length){alertBox("Ci sono due giocatori con lo stesso nome.");return}
+    if(S.paused)saveGame();
+    newRound();S.phase="game";sGo();
+    try{navigator.wakeLock&&navigator.wakeLock.request("screen").catch(()=>{})}catch(e){}
+    save();render();note(`Inizia ${S.tn[S.turnTeam][0]} ${S.tn[S.turnTeam][1]}!`)},
+  resume(){ac();syncInputs();S.phase="game";S.paused=false;save();render()},
+  draw(){ac();if(rolling||S.turn)return;rolling=true;render();let n=0;
+    const r=setInterval(()=>{const e=document.getElementById("dice");if(e)e.textContent=String(n%(S.teams[S.turnTeam].length-1)+1);beep(300+(n%3)*120,.05,0,"triangle",.12);n++},90);
+    setTimeout(()=>{clearInterval(r);rolling=false;if(S.phase!=="game"||S.turn){render();return}makeTurn();beep(880,.1,0,"triangle",.3);beep(1175,.25,.1,"triangle",.3);save();render()},1200)},
+  reveal(){if(S.turn){S.turn.show=!S.turn.show;sClick();save();render()}},
+  refresh(){const t=S.turn;if(!t||t.status!=="ready"||t.drawn)return;t.seen=t.seen||t.opts.slice();
+    let o=pickOpts(t.mode,NOPT,t.seen);if(o.some(x=>t.seen.includes(x))){t.seen=[];o=pickOpts(t.mode,NOPT,t.opts)}
+    t.opts=o;t.seen.push(...o);t.picked=[];t.show=true;[500,700].forEach((f,i)=>beep(f,.07,i*.07,"triangle",.2));save();render()},
+  pick(i){const t=S.turn;if(!t||t.status!=="ready"||t.drawn)return;const k=t.picked.indexOf(i);
+    if(k>=0)t.picked.splice(k,1);else t.picked.push(i);sClick();save();render()},
+  pickAll(){const t=S.turn;if(!t||t.drawn)return;t.picked=t.picked.length===t.opts.length?[]:t.opts.map((_,i)=>i);sClick();save();render()},
+  drawItem(){const t=S.turn;if(!t||t.drawn)return;if(t.picked.length<NMIN){note(`Scegline almeno ${NMIN}`);return}
+    t.item=t.opts[t.picked[Math.floor(Math.random()*t.picked.length)]];t.drawn=true;t.show=true;
+    [600,800,1000,1300].forEach((f,i)=>beep(f,.1,i*.08,"triangle",.25));save();render()},
+  swapPeople(){const t=S.turn;if(!t||t.status!=="ready")return;const team=S.teams[S.turnTeam];
+    let m;for(let k=0;k<20;k++){m=shuffle(team.slice()).slice(0,t.mode);if(m.slice().sort().join()!==t.mimers.slice().sort().join())break}
+    t.mimers=m;t.guessers=team.filter(x=>!m.includes(x));beep(700,.06,0,"triangle",.2);beep(950,.08,.06,"triangle",.2);save();render()},
+  reroll(){const t=S.turn;if(!t||t.status!=="ready")return;S.turn=null;A.draw()},
+  go(){ac();const t=S.turn;if(!t||t.status!=="ready")return;
+    if(!t.drawn){if(t.picked.length<NMIN){t.show=true;render();note(`Prima spunta almeno ${NMIN} frasi`);return}A.drawItem()}
+    t.status="countdown";t.cd=3;t.show=true;render();beep(660,.12,0,"triangle",.3);
+    const step=()=>{if(S.turn!==t||t.status!=="countdown")return;t.cd--;
+      if(t.cd<=0){beep(1320,.35,0,"triangle",.35);startTimer();save();render();return}
+      beep(660,.12,0,"triangle",.3);const e=document.getElementById("cd");if(e)e.textContent=t.cd;setTimeout(step,1000)};
+    setTimeout(step,1000)},
+  pause(){const t=S.turn;if(!t)return;if(t.status==="running"){stopTimer();t.status="paused"}else if(t.status==="paused"){startTimer()}sClick();save();render()},
+  restartTime(){const t=S.turn;if(!t||!["running","paused","timeup"].includes(t.status))return;stopTimer();t.remaining=S.set.dur;sGo();startTimer();save();render();note("⏱ Tempo ripartito da capo")},
+  ok(){resolve(true)},ko(){resolve(false)},
+  back(){ac();if(rolling)return;const t=S.turn;
+    if(t){if(["running","paused","timeup","countdown"].includes(t.status)){stopTimer();t.status="ready";t.remaining=S.set.dur;t.show=false;note("⬅ Tempo azzerato: torni alla scelta della frase")}
+      else if(t.drawn){t.drawn=false;t.item="";t.show=true;note("⬅ Torni alla scelta delle 5 frasi")}
+      else{S.turn=null;note("⬅ Estrazione annullata")}}
+    else if(S.hist.length){const h=S.hist.pop();S.turnTeam=h.team;note(`⬅ Annullato il turno di ${h.mimers.join(" + ")}`)}
+    else return;
+    sClick();save();render()},
+  setRes(id,r){const h=S.hist.find(x=>x.id===id);if(h){h.res=r;sClick();afterEdit()}},
+  del(id){if(delSure!==id){delSure=id;renderM();return}delSure=null;S.hist=S.hist.filter(x=>x.id!==id);afterEdit()},
+  adj(i,d){S.adj[i]+=d;sClick();afterEdit()},
+  delGame(id){S.games=S.games.filter(g=>g.id!==id);save();render();renderM()},
+  clearGames(){if(delSure!=="games"){delSure="games";renderM();return}delSure=null;S.games=[];save();render();renderM()},
+  resetUsed(){S.used={1:[],2:[],3:[]};save();renderM();note("♻️ Tutte le frasi sono di nuovo in gioco")},
+  storico(){delSure=null;modal="hist";renderM()},
+  rules(){modal="rules";renderM()},
+  menu(){modal="menu";renderM()},
+  endGame(){closeM();endGame()},
+  continueGame(){S.phase="game";if(S.set.target>0){S.set.target=0;note("Obiettivo punti tolto: si gioca senza limite")}save();render()},
+  rematch(){saveGame();newRound();S.phase="game";closeM();save();render();note(`Rivincita! Inizia ${S.tn[S.turnTeam][0]} ${S.tn[S.turnTeam][1]}`)},
+  toSetup(){if(S.turn&&S.turn.status==="running"){stopTimer();S.turn.status="paused"}
+    if(S.phase==="game")S.paused=true;else if(S.phase==="end")S.paused=false;
+    S.phase="setup";closeM();save();render()},
+  resetSetup(){S.teams=DEFT.map(t=>t.slice());S.tn=DEFN.map(t=>t.slice());S.set={dur:60,target:0};save();render();note("Squadre e impostazioni riportate all'originale")},
+  close(){closeM()}
+};
+function afterEdit(){if(S.phase==="end"||S.gid)saveGame();save();render();renderM()}
+function closeM(){modal=null;delSure=null;renderM()}
+function alertBox(m){modal={msg:m};renderM()}
+
+/* ================= EFFETTI ================= */
+function toast(t,c){const d=document.createElement("div");d.className="toast";d.textContent=t;d.style.color=c;document.body.appendChild(d);setTimeout(()=>d.remove(),1400)}
+function note(t){document.querySelectorAll(".pill").forEach(x=>x.remove());const d=document.createElement("div");d.className="pill";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2300)}
+function flash(){const d=document.createElement("div");d.className="flash";document.body.appendChild(d);setTimeout(()=>d.remove(),1600)}
+function confetti(n){const cs=["#ff4d6d","#2ee6d6","#ffd23f","#a855f7","#3ddc84","#fff"];for(let i=0;i<n;i++){const d=document.createElement("div");d.className="conf";d.style.left=Math.random()*100+"vw";d.style.background=cs[i%cs.length];d.style.animationDuration=(1.6+Math.random()*1.8)+"s";d.style.animationDelay=Math.random()*.5+"s";d.style.borderRadius=Math.random()<.5?"50%":"2px";document.body.appendChild(d);setTimeout(()=>d.remove(),4200)}}
+
+/* ================= VISTE ================= */
+const RULES=[["🤐","Vietato parlare","Niente parole, sussurri, versi, fischi o canticchiare. Solo corpo e faccia."],
+["🚫","Niente oggetti","Non si usano oggetti e non si indicano cose presenti nella stanza."],
+["✍️","Niente lettere","Vietato scrivere nell'aria, fare il labiale o mimare lettere e numeri."],
+["👀","Scelta segreta","Solo chi mima guarda le 7 frasi proposte e ne spunta almeno 2; l'app pesca a caso quella da mimare. Le frasi si possono cambiare quante volte si vuole, e si può anche ri-estrarre chi mima. Chi indovina gira lo sguardo."],
+["⏱️","Un minuto","Il tempo parte con “Via!”. Allo scadere suona la sirena e il turno finisce."],
+["🎯","Il senso basta","Vale se chi indovina dice il concetto giusto, anche con parole simili. Decide la squadra avversaria."],
+["➕","Punteggio","Indovinato: +2. Non indovinato, arresa o regola infranta: −1."],
+["🎲","Turni a sorpresa","Le squadre si alternano. Si estrae quanti mimano: nella squadra da 4 mimano 1, 2 o 3; in quella da 3 mimano 1 o 2. Gli altri della squadra indovinano."],
+["⚖️","Arbitri","La squadra avversaria controlla tempo e regole. Chi parla mentre mima fa perdere il turno (−1)."]];
+
+function scoreboard(){
+  const sc=[score(0),score(1)],mx=Math.max(Math.abs(sc[0]),Math.abs(sc[1]),S.set.target||10,1);
+  return `<div class="score">${[0,1].map(i=>`<div class="team ${i?"B":"A"} ${S.phase==="game"&&S.turnTeam===i?"active":""}" onclick="A.storico()" style="cursor:pointer">
+  <div class="nm">${tname(i)}</div><div class="pts">${sc[i]}</div>
+  <div class="mem">${S.teams[i].map(esc).join(" · ")}</div><div class="mini" style="font-size:11px;margin-top:3px">✏️ tocca per correggere</div>
+  <div class="bar" style="width:${Math.max(0,sc[i])/mx*100}%"></div></div>`).join("")}</div>`;
+}
+function pastGames(limit){
+  if(!S.games.length)return "";
+  return `<div class="card"><div class="lbl">Partite passate</div>${S.games.slice(0,limit||99).map(g=>{const w=g.scores[0]===g.scores[1]?-1:(g.scores[0]>g.scores[1]?0:1);
+    return `<div class="game"><div><b style="color:${col(0)}">${g.tn[0][0]} ${esc(g.tn[0][1])} ${g.scores[0]}</b> – <b style="color:${col(1)}">${g.scores[1]} ${esc(g.tn[1][1])} ${g.tn[1][0]}</b><div class="d">${esc(g.date)} · ${g.turns} turni · ${w<0?"pareggio":"vince "+esc(g.tn[w][1])}</div></div>${limit?"":`<button class="x" onclick="A.delGame(${g.id})">🗑</button>`}</div>`}).join("")}</div>`;
+}
+function vSetup(){
+  const canResume=S.paused&&(S.hist.length||S.turn||S.adj[0]||S.adj[1]);
+  return `<h1>MIMA!</h1><div class="sub">${tname(0)} contro ${tname(1)}</div>
+  ${canResume?`<button class="btn go" style="margin-bottom:14px" onclick="A.resume()">▶ Riprendi la partita (${score(0)} – ${score(1)})</button>`:""}
+  ${[0,1].map(t=>`<div class="tcard" style="--c:${col(t)}"><div class="tn"><span>${S.tn[t][0]}</span><input class="p tname" data-t="${t}" value="${esc(S.tn[t][1])}" maxlength="14"></div>
+  <div class="grid2">${Array.from({length:SLOTS},(_,i)=>`<input class="p pl" data-t="${t}" value="${esc(S.teams[t][i]||"")}" placeholder="+ giocatore" maxlength="16">`).join("")}</div></div>`).join("")}
+  <div class="card"><div class="lbl">Durata mimata</div><div class="chips">${[45,60,90].map(v=>`<button class="chip ${S.set.dur===v?"on":""}" onclick="A.setDur(${v})">${v} sec</button>`).join("")}</div>
+  <div class="lbl" style="margin-top:16px">Si vince a</div><div class="chips">${[[0,"Senza limite"],[20,"20 punti"],[30,"30 punti"],[40,"40 punti"]].map(([v,l])=>`<button class="chip ${S.set.target===v?"on":""}" onclick="A.setTarget(${v})">${l}</button>`).join("")}</div></div>
+  <button class="btn" onclick="A.start()">🚀 ${canResume?"Nuova partita (azzera punti)":"Inizia la partita"}</button>
+  <div class="row"><button class="btn ghost sm" onclick="A.rules()">📜 Regole</button><button class="btn ghost sm" onclick="A.storico()">🧾 Storico</button><button class="btn ghost sm" onclick="A.resetSetup()">♻️ Ripristina</button></div>
+  <div style="height:14px"></div>${pastGames(5)}
+  <div class="note">${POOL[1].length} mimate soliste · ${POOL[2].length} in coppia · ${POOL[3].length} a tre</div>`;
+}
+function optsBox(t){
+  if(!t.show)return `<div class="word hid" onclick="A.reveal()"><div class="w">Scelte segrete</div><div class="hint">👁 Solo i mimi: tocca per vedere le ${t.opts.length} frasi</div></div>`;
+  const n=t.picked.length;
+  return `<div class="lbl" style="text-align:center">Spunta almeno ${NMIN} frasi · <span style="color:${n>=NMIN?"var(--ok)":"var(--gold)"}">${n} scelte</span></div>
+  <div class="mini" style="text-align:center;margin:-4px 0 10px">Poi l'app ne pesca una a caso tra quelle spuntate</div>
+  <div class="opts">${t.opts.map((o,i)=>{const st=o.startsWith("★"),on=t.picked.includes(i);return `<button class="opt multi ${on?"on":""}" onclick="A.pick(${i})"><span class="rd">${on?"✓":""}</span><span>${st?`<span class="badge">★ DIFFICILE</span> `:""}${esc(strip(o))}</span></button>`}).join("")}</div>
+  <div class="row"><button class="btn ghost sm" onclick="A.pickAll()">${n===t.opts.length?"☐ Togli tutte":"☑ Spunta tutte"}</button><button class="btn ghost sm" onclick="A.reveal()">🙈 Nascondi</button></div>`;
+}
+function wordBox(t,force){
+  const star=t.item.startsWith("★"),show=force||t.show;
+  return `<div class="word ${show?"":"hid"}" onclick="${force?"":"A.reveal()"}">${star?`<span class="badge">★ DIFFICILE</span>`:""}<div class="w">${esc(strip(t.item))}</div><div class="hint">${force?"La frase era questa":show?"Tocca per nascondere":"👁 Solo i mimi: tocca per rivederla"}</div></div>`;
+}
+function timerHtml(t){
+  const C=2*Math.PI*96,f=Math.min(1,t.remaining/S.set.dur);
+  return `<div class="timer ${t.remaining<=10?"warn":""} ${t.status==="paused"?"paused":""}" id="tm"><svg width="220" height="220"><circle cx="110" cy="110" r="96" stroke="rgba(255,255,255,.1)" stroke-width="14" fill="none"/>
+  <circle id="ring" cx="110" cy="110" r="96" stroke="url(#g)" stroke-width="14" fill="none" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-f)}"/>
+  <defs><linearGradient id="g"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff4d6d"/></linearGradient></defs></svg><div class="num" id="tnum">${Math.ceil(t.remaining)}</div></div>`;
+}
+function updTimer(){const t=S.turn,n=document.getElementById("tnum"),r=document.getElementById("ring"),tm=document.getElementById("tm");if(!t||!n)return;const C=2*Math.PI*96;n.textContent=Math.ceil(t.remaining);r.setAttribute("stroke-dashoffset",C*(1-Math.min(1,t.remaining/S.set.dur)));tm.classList.toggle("warn",t.remaining<=10)}
+function vGame(){
+  const t=S.turn,tm=S.turnTeam,c=col(tm),n=S.teams[tm].length;
+  let h=scoreboard()+`<div class="card" style="--c:${c}"><div class="lbl" style="text-align:center">Turno ${S.hist.length+1} · tocca a</div><div class="who">${tname(tm)}</div>`;
+  if(rolling){h+=`<div class="dice" id="dice">1</div><div class="note">Quanti mimano?</div>`}
+  else if(!t){h+=`<button class="btn go" onclick="A.draw()">🎲 Estrai il turno</button><div class="note">Si estrae a caso se mimano ${n>3?"1, 2 o 3":"1 o 2"} giocatori</div>`}
+  else{
+    const g=t.guessers.length;
+    h+=`<div class="mode"><div class="n">×${t.mode}</div><div class="t">${MNAME[t.mode]}<small>${t.mode} ${t.mode>1?"mimano":"mima"} · ${g} ${g>1?"indovinano":"indovina"}</small></div></div>
+    <div class="people"><div><div class="lbl">🎭 Mimano</div>${t.mimers.map(x=>`<span class="pc m">${esc(x)}</span>`).join("")}</div><div><div class="lbl">🤔 Indovinano</div>${t.guessers.map(x=>`<span class="pc g">${esc(x)}</span>`).join("")}</div></div>`;
+    if(t.status==="ready"){
+      if(!t.drawn){const ok=t.picked.length>=NMIN;
+        h+=optsBox(t)+`<div class="row"><button class="btn ghost sm" onclick="A.refresh()">🔄 Altre 7 frasi</button></div>
+        <div class="row"><button class="btn ghost sm" onclick="A.swapPeople()">👥 Cambia chi mima</button><button class="btn ghost sm" onclick="A.reroll()">🎲 Ri-estrai turno</button></div>
+        <div style="margin-top:12px"><button class="btn go" id="play" onclick="A.go()">▶ ${ok?`Via! Pesca e parti (${S.set.dur}s)`:`Via! · spunta almeno ${NMIN} frasi (${t.picked.length})`}</button></div>`;
+      }else{
+        h+=`<div class="lbl" style="text-align:center">🎲 Pescata tra le vostre ${t.picked.length}</div><div class="row" style="margin:0 0 10px"><button class="btn ghost sm" onclick="A.swapPeople()">👥 Cambia chi mima</button></div>`+wordBox(t)+`<div style="margin-top:12px"><button class="btn go" onclick="A.go()">▶ Via! (${S.set.dur}s)</button></div>`;
+      }
+    }else if(t.status==="countdown"){
+      h+=`<div class="lbl" style="text-align:center">🎲 Pescata tra le vostre ${t.picked.length} · leggetela!</div>`+wordBox(t)+`<div class="dice" id="cd" style="font-size:90px">${t.cd||3}</div>`;
+    }else if(t.status==="running"||t.status==="paused"){
+      h+=timerHtml(t)+wordBox(t)+`<div class="row"><button class="btn ok" onclick="A.ok()">✅ Indovinato +2</button><button class="btn ko" onclick="A.ko()">❌ Niente −1</button></div>
+      <div class="row"><button class="btn ghost sm" onclick="A.pause()">${t.status==="paused"?"▶ Riprendi":"⏸ Pausa"}</button><button class="btn ghost sm" onclick="A.restartTime()">🔁 Riavvia tempo</button></div>`;
+    }else if(t.status==="timeup"){
+      h+=`<div class="timeup">TEMPO!</div><div style="margin:12px 0">${wordBox(t,true)}</div>
+      <div class="row"><button class="btn ok" onclick="A.ok()">✅ Preso al volo +2</button><button class="btn ko" onclick="A.ko()">❌ Non indovinato −1</button></div>
+      <div class="row"><button class="btn ghost sm" onclick="A.restartTime()">🔁 Riavvia tempo (rifai il minuto)</button></div>`;
+    }
+  }
+  const canBack=!!(t||S.hist.length)&&!rolling;
+  h+=`</div><div class="bottom"><button class="btn ghost" onclick="A.back()" ${canBack?"":"disabled"}><i>⬅</i>Indietro</button><button class="btn ghost" onclick="A.storico()"><i>🧾</i>Storico</button><button class="btn ghost" onclick="A.rules()"><i>📜</i>Regole</button><button class="btn ghost" onclick="A.menu()"><i>☰</i>Menu</button></div>`;
+  if(S.hist.length){h+=`<div class="card hist" style="margin-top:14px"><div class="lbl">Ultimi turni · tocca 🧾 Storico per modificarli</div>${S.hist.slice(-5).reverse().map(x=>`<div><span class="pl" style="color:${col(x.team)}">${x.mimers.map(esc).join(" + ")}</span><span class="it">${esc(strip(x.item))}</span><span class="${x.res==="ok"?"plus":x.res==="ko"?"minus":""}">${x.res==="ok"?"+2":x.res==="ko"?"−1":"0"}</span></div>`).join("")}</div>`}
+  return h;
+}
+function vEnd(){
+  const a=score(0),b=score(1),w=a===b?-1:(a>b?0:1);
+  const mvp={};S.hist.forEach(x=>x.res==="ok"&&x.mimers.forEach(n=>mvp[n]=(mvp[n]||0)+1));
+  const top=Object.entries(mvp).sort((x,y)=>y[1]-x[1])[0];
+  return `<div class="card win">${w<0?`<div class="tr">🤝</div><h2>PAREGGIO!</h2>`:`<div class="tr">🏆</div><h2 style="color:${col(w)}">${tname(w)}</h2><div class="sub" style="margin:0">vincono la partita!</div>`}</div>
+  ${scoreboard()}
+  <div class="card"><div class="lbl">Statistiche</div><div class="hist"><div><span>Turni giocati</span><b>${S.hist.length}</b></div><div><span>Indovinate</span><b class="plus">${S.hist.filter(x=>x.res==="ok").length}</b></div><div><span>Fallite</span><b class="minus">${S.hist.filter(x=>x.res==="ko").length}</b></div>${top?`<div><span>🌟 Miglior mimo</span><b>${esc(top[0])} (${top[1]})</b></div>`:""}</div></div>
+  <button class="btn" onclick="A.rematch()">🔁 Rivincita</button>
+  <div class="row"><button class="btn ghost sm" onclick="A.continueGame()">▶ Continua a giocare</button><button class="btn ghost sm" onclick="A.storico()">🧾 Correggi punti</button><button class="btn ghost sm" onclick="A.toSetup()">🏠 Menu</button></div>`;
+}
+function render(){
+  const v={setup:vSetup,game:vGame,end:vEnd}[S.phase]||vSetup;
+  document.getElementById("app").innerHTML=`<div class="wrap">${v()}</div>`;
+}
+function vHist(){
+  const live=S.phase!=="setup"||S.paused;
+  let h=`<h3>🧾 Storico</h3>`;
+  if(live||S.hist.length){
+    h+=`<div class="lbl">Punteggio partita in corso</div>${[0,1].map(i=>`<div class="adj"><button class="btn ghost sm" onclick="A.adj(${i},-1)">−</button><div style="flex:1;text-align:center"><b style="color:${col(i)}">${tname(i)} · ${score(i)}</b>${S.adj[i]?`<div class="mini">correzioni manuali ${S.adj[i]>0?"+":""}${S.adj[i]}</div>`:""}</div><button class="btn ghost sm" onclick="A.adj(${i},1)">+</button></div>`).join("")}
+    <div class="lbl" style="margin-top:14px">Turni (${S.hist.length}) · cambia l'esito se qualcosa non torna</div>`;
+    if(!S.hist.length)h+=`<div class="mini">Nessun turno ancora.</div>`;
+    h+=S.hist.map((x,k)=>({x,k})).reverse().map(({x,k})=>`<div class="hrow"><div class="ht"><b style="color:${col(x.team)}">#${k+1} ${tname(x.team)}</b> · ${x.mimers.map(esc).join(" + ")} → ${x.guessers.map(esc).join(", ")}<br><span class="it">${esc(strip(x.item))}</span></div>
+    <div class="seg"><button class="ok ${x.res==="ok"?"on":""}" onclick="A.setRes(${x.id},'ok')">✅ +2</button><button class="ko ${x.res==="ko"?"on":""}" onclick="A.setRes(${x.id},'ko')">❌ −1</button><button class="vd ${x.res==="void"?"on":""}" onclick="A.setRes(${x.id},'void')">🚫 0</button><button class="del ${delSure===x.id?"sure":""}" onclick="A.del(${x.id})">${delSure===x.id?"Elimina?":"🗑"}</button></div></div>`).join("");
+  }
+  h+=`<div style="height:16px"></div>`;
+  if(S.games.length)h+=pastGames().replace('<div class="card">','<div class="card" style="margin:0">')+`<div class="row"><button class="btn ghost sm" onclick="A.clearGames()">${delSure==="games"?"Sicuro? Tocca di nuovo":"🗑 Svuota partite passate"}</button></div>`;
+  else h+=`<div class="mini">Nessuna partita passata salvata.</div>`;
+  return h+`<div style="margin-top:14px"><button class="btn" onclick="A.close()">Chiudi</button></div>`;
+}
+function renderM(){
+  const L=document.getElementById("layer");
+  const old=L.querySelector(".sheet"),st=old?old.scrollTop:0;
+  if(!modal){L.innerHTML="";return}
+  let h="";
+  if(modal==="rules"){h=`<h3>📜 Regole</h3><ul class="rules">${RULES.map(r=>`<li><span class="e">${r[0]}</span><div><b>${r[1]}</b>${r[2]}</div></li>`).join("")}</ul><div style="margin-top:14px"><button class="btn" onclick="A.close()">Ho capito</button></div>`}
+  else if(modal==="hist"){h=vHist()}
+  else if(modal==="menu"){const left=m=>POOL[m].length-S.used[m].length;
+    h=`<h3>☰ Menu</h3><div style="display:grid;gap:8px">
+    <button class="btn" onclick="A.endGame()">🏁 Termina partita</button>
+    <button class="btn ghost" onclick="A.rematch()">🔁 Ricomincia da 0 a 0</button>
+    <button class="btn ghost" onclick="A.storico()">🧾 Storico e correzione punti</button>
+    <button class="btn ghost" onclick="A.resetUsed()">♻️ Rimetti in gioco tutte le frasi</button>
+    <div class="mini" style="text-align:center">Frasi ancora nuove: ${left(1)} soliste · ${left(2)} in coppia · ${left(3)} a tre</div>
+    <button class="btn ghost" onclick="A.toSetup()">🏠 Menu principale</button>
+    <button class="btn ghost" onclick="A.close()">Chiudi</button></div>`}
+  else if(modal.msg){h=`<h3>Ops</h3><p style="margin-bottom:14px">${esc(modal.msg)}</p><button class="btn" onclick="A.close()">OK</button>`}
+  L.innerHTML=`<div class="modal" onclick="if(event.target===this)A.close()"><div class="sheet">${h}</div></div>`;
+  const ns=L.querySelector(".sheet");if(ns&&old)ns.scrollTop=st;
+}
+render();
+</script>
+</body>
+</html>
