@@ -131,332 +131,786 @@ input.p:focus{border-color:var(--gold)}
 <div id="layer"></div>
 <script>
 /* ================= POOL DI MIMATE (tutte nuove) ================= */
-const P1=`Vigile che dirige il traffico in mezzo a un incrocio impazzito
-Nonna che ti riempie il piatto mentre dici di no
-Tifoso che esulta per un gol annullato dal VAR
-Cameriere al mare che porta sei granite su un vassoio
-Ragazzo che rientra alle quattro e trova la mamma sveglia in cucina
-Bagnino che fischia a uno che è andato oltre le boe
-Pizzaiolo che fa girare l'impasto e se lo ritrova in testa
-Uno che parcheggia in retromarcia con tutto il bar che guarda
-Uno che cerca le chiavi della macchina in tutte le tasche
-Uno che prova a farsi sentire al bar affollato per ordinare
-Uno in coda alle Poste che vede uno passargli davanti
-Uno che si addormenta in treno e perde la fermata
-Uno che entra in mare a maggio e l'acqua è gelida
-Uno sulla sdraio che si gira e si è scottato a metà
-Uno che mangia una piadina e gli cola tutto addosso
-Uno che apre il cartone della pizza e scopre che manca una fetta
-Uno che sbatte il mignolo del piede contro il comodino
-Uno che pesta un Lego di notte a piedi nudi
-Uno che prova a chiudere la valigia sedendocisi sopra
-Uno che monta un mobile e gli avanzano tre viti
-Uno che cerca il segnale salendo sulla sedia
-Uno che ammazza una zanzara al buio e accende la luce
-Uno che trattiene uno starnuto durante un minuto di silenzio
-Uno che ride a un funerale e non riesce a smettere
-Uno che si accorge di avere la patta aperta in riunione
-Uno che saluta qualcuno che in realtà salutava un altro
-Uno che finge di parlare al telefono per non fermarsi
-Uno che spinge la porta con scritto "tirare"
-Uno che inciampa e fa finta di correre
-Uno che si siede e la sedia si rompe
-Uno che prova a fare la ruota a quarant'anni
-Uno che balla il liscio alla sagra con la nonna
-Uno che canta a Sanremo e dimentica il testo
-Uno che vince al Gratta e Vinci e sviene
-Uno che scivola sul pavimento appena lavato
-Uno che si brucia la lingua col caffè del bar
-Uno che assaggia il peperoncino calabrese
-Uno che si sporca la camicia bianca col sugo
-Uno che prova a mangiare gli spaghetti senza schizzare
-Uno che apre lo spumante e il tappo colpisce il lampadario
-Uno che fa la ceretta per la prima volta
-Uno che si taglia i capelli da solo davanti allo specchio
-Uno che si prova i jeans di quando aveva vent'anni
-Uno che si pesa dopo il pranzo di Natale
-Uno che fa la prima lezione di spinning
-Uno che corre la maratona e si ferma a un metro dal traguardo
-Uno che fa le flessioni e il cane gli sale addosso
-Uno che va sui pattini per la prima volta
-Uno che si butta dal trampolino e fa una panciata
-Uno che fa surf e non riesce mai ad alzarsi
-Uno che scia e perde uno sci in discesa
-Uno sullo skilift che non riesce a sganciarsi
-Uno che pesca e prende un'alga
-Uno che fa il bagno e si ritrova una medusa vicino
-Uno che si addormenta sotto l'ombrellone e la marea sale
-Uno che porta a spasso un cane enorme che lo trascina
-Uno che prova a fare il bagno al gatto
-Uno che insegue un piccione che gli ha rubato il panino
-Uno che scappa da una vespa in spiaggia
-Uno che cerca di prendere al volo un'aragosta
-Uno che guida il motorino sotto la pioggia
-Uno che fa benzina e non trova il tappo
-Uno che cerca la macchina in un parcheggio enorme
-Uno che sbaglia uscita in autostrada e si dispera
-Uno che sale sul tram al volo e le porte gli si chiudono addosso
-Uno in aereo che non riesce a mettere il bagaglio sopra
-Uno che vede la sua valigia uscire aperta dal nastro
-Uno che passa sotto il metal detector e suona tutto
-Uno che dorme in aereo e sbava sul vicino
-Uno che litiga col navigatore
-Pescatore che tira su un pesce enorme e cade in acqua
-Chef stellato che mette tre piselli al centro del piatto
-Cameriere che stappa il vino e lo assaggia lui
-Barista che fa la schiuma del cappuccino a forma di cuore
-Parrucchiere che sbaglia il taglio e nasconde le forbici
-Dentista che non riesce a togliere un dente
-Idraulico che ripara un tubo e si allaga tutto
-Elettricista che prende la scossa
-Muratore che fischia a una ragazza e cade dall'impalcatura
-Postino inseguito da un chihuahua
-Prete che si addormenta durante l'omelia
-Maestra che sente il gesso stridere sulla lavagna
-Arbitro che dà un rigore e viene circondato dai giocatori
-Portiere che para il rigore e esulta troppo presto
-Ciclista che scatta in salita e scoppia
-Pilota di Formula 1 che fa il pit stop più lungo della storia
-Pugile suonato che saluta il pubblico sbagliato
-Sollevatore di pesi che si strappa i pantaloni
-Ballerina di danza classica che va in punta di piedi sui sassi
-Mimo di strada che non riceve neanche una moneta
-Statua vivente che non resiste al prurito al naso
-Equilibrista sul filo che viene punto da un'ape
-Giocoliere a cui cadono tutte le palline
-Domatore che mette la testa in bocca al leone
-Mago che tira fuori il coniglio e lo morde
-Babbo Natale incastrato nel camino
-La Befana che si schianta con la scopa
-Fantasma che prova a spaventare ma è timido
-Vampiro che si sveglia all'alba
-Zombie che va a fare la spesa
-Robot che si scarica mentre balla
-Astronauta che cerca di bere nello spazio
-Supereroe che non riesce a infilarsi il costume
-Cowboy che sale a cavallo e cade dall'altra parte
-Faraone che esce dal sarcofago dopo tremila anni
-Cavernicolo che scopre il fuoco e si brucia
-Gladiatore che vede il leone e cambia idea
-Pinocchio a cui cresce il naso a ogni bugia
-Gatto che butta giù i bicchieri dal tavolo
-Gatto che vede un cetriolo e salta
-Cane che sente aprire la scatola dei biscotti
-Cane che si morde la coda
-Pinguino che cammina sul ghiaccio
-Gallina che fa l'uovo con fatica
-Struzzo che nasconde la testa
-Polpo che prova a vestirsi
-Scimmia che si spulcia allo zoo
-Bradipo che fa una gara di velocità
-Giraffa che beve dalla pozza
-Elefante che ha paura del topo
-Fenicottero che dorme su una zampa
-Canguro che fa la boxe
-Camaleonte che sbaglia colore
-★Avere la testa fra le nuvole
+const P1=`Uno che prova a scendere dal letto a castello di notte
+Uno che si alza dal divano dopo tre ore di serie TV
+Uno che cerca di rimboccare il piumone da solo nel copripiumino
+Uno che si mette le lenti a contatto per la prima volta
+Uno che si sveglia con il torcicollo
+Uno che si lava i capelli e finisce l'acqua calda
+Uno che esce dalla doccia e scivola sul tappetino
+Uno che si fa la barba e si taglia
+Uno che si mette il collirio e sbaglia occhio
+Uno che si veste al buio per non svegliare nessuno
+Uno che non trova il calzino gemello
+Uno che si infila una maglia e resta incastrato con la testa
+Uno che prova a mettersi una cintura mentre corre
+Uno che prepara la moka e si scotta
+Uno che apre il frigo e trova solo un limone
+Uno che sbuccia un'arancia con le unghie corte
+Uno che apre un barattolo che non si apre
+Uno che taglia la cipolla e piange a dirotto
+Uno che gira la frittata al volo e la manca
+Uno che assaggia la pasta per vedere se è cotta e si brucia
+Uno che scola la pasta e la perde nel lavandino
+Uno che fa i popcorn e il coperchio salta
+Uno che mangia un ghiacciolo che si scioglie in fretta
+Uno che mangia un'anguria intera
+Uno che mangia le cozze con le mani
+Uno che prova a mangiare un hamburger enorme
+Uno che mangia un piatto di lumache per la prima volta
+Uno che beve uno shot di grappa
+Uno che soffia sulla minestra bollente
+Uno che si incastra un pezzo di cibo tra i denti al primo appuntamento
+Uno che lava i piatti e si rompe un bicchiere in mano
+Uno che stira una camicia e brucia il colletto
+Uno che stende i panni e il vento li porta via
+Uno che passa l'aspirapolvere e risucchia un calzino
+Uno che pulisce i vetri e cade dalla scala
+Uno che smonta un armadio e gli cade addosso
+Uno che appende un quadro e si martella il dito
+Uno che cerca di uccidere un ragno con la ciabatta
+Uno che stura il lavandino con la ventosa
+Uno che cambia la lampadina e prende la scossa
+Uno che porta giù la spazzatura e il sacco si rompe
+Uno che chiude la porta e si accorge di avere le chiavi dentro
+Uno che si chiude in bagno e la maniglia si stacca
+Uno che sbircia dallo spioncino e vede i testimoni di Geova
+Uno che finge di non essere in casa quando suonano
+Uno che apre il pacco di Amazon con troppo entusiasmo
+Uno che monta la culla per il nipotino seguendo le istruzioni
+Uno che gonfia un materassino a fiato
+Uno che fa il nodo alla cravatta per la prima volta
+Uno che si allaccia gli scarponi da sci
+Uno che cerca il telecomando sotto i cuscini del divano
+Uno che fa zapping senza trovare niente
+Uno che guarda un film horror da solo di notte
+Uno che si commuove guardando un cartone animato
+Uno che gioca alla PlayStation e lancia il joystick
+Uno che fa la diretta Instagram e nessuno la guarda
+Uno che scatta cento selfie per trovarne uno decente
+Uno che scorre TikTok alle tre di notte
+Uno che risponde a un vocale lunghissimo
+Uno che scrive un messaggio, lo cancella e lo riscrive
+Uno che aspetta che lei risponda e fissa il telefono
+Uno che manda un messaggio sul gruppo sbagliato
+Uno che ha il telefono al 1% e cerca una presa
+Uno che fa una videochiamata con la nonna che non trova la camera
+Uno che si accorge di essere in videochiamata col microfono acceso
+Uno che fa smart working in pigiama e si alza in piedi
+Uno che dorme in riunione e si risveglia di colpo
+Uno che fa una presentazione e sbaglia diapositiva
+Uno che porta il caffè al capo e lo rovescia
+Uno che si incastra la cravatta nel trituradocumenti
+Uno che prova a riparare la stampante a calci
+Uno che cerca di uscire dall'ufficio senza farsi vedere
+Uno che fa un colloquio di lavoro e suda tantissimo
+Uno che prende la multa e cerca di convincere il vigile
+Uno che fa la coda in Comune e gli manca un documento
+Uno che compila un modulo e sbaglia proprio all'ultima riga
+Uno che paga col bancomat e non ricorda il PIN
+Uno che cerca le monetine per il carrello della spesa
+Uno che fa la spesa e gli si rompe la busta all'uscita
+Uno che pesa la frutta e sbaglia numero
+Uno che sceglie il melone bussando
+Uno che fa la fila alla cassa veloce con trenta prodotti
+Uno che si perde all'IKEA
+Uno che prova tutti i profumi in profumeria
+Uno che prova un costume nel camerino troppo stretto
+Uno che ruba un assaggio al banco dei formaggi
+Uno che porta tutte le buste della spesa in un solo viaggio
+Uno che apre l'ombrello e si accorge che è rotto
+Uno che salta le pozzanghere e ci finisce dentro
+Uno che cammina sul ghiaccio in giacca e cravatta
+Uno che rincorre l'autobus che non si ferma
+Uno in metro all'ora di punta schiacciato contro il vetro
+Uno che cerca di stare in piedi sull'autobus senza reggersi
+Uno che guida e canta come se fosse a un concerto
+Uno che guida e viene punto da un'ape in macchina
+Uno che prova a parcheggiare tra due SUV
+Uno che cambia una gomma sotto la pioggia
+Uno che spinge lo scooter senza benzina in salita
+Uno che va in bici e gli cade la catena
+Uno che va in monopattino e prende una buca
+Uno che fa l'autostop sotto il sole
+Uno che si addormenta in spiaggia con un libro in faccia
+Uno che si spalma la crema e si dimentica la schiena
+Uno che cammina sulla sabbia rovente fino al bagnasciuga
+Uno che apre l'ombrellone e vola via
+Uno che fa il castello di sabbia più bello della spiaggia
+Uno che cerca di cambiarsi in spiaggia sotto l'asciugamano
+Uno che fa snorkeling e beve acqua salata
+Uno che pesca con la lenza e prende un granchio
+Uno che fa il bagno di notte e tocca qualcosa con il piede
+Uno che sale sul gommone e lo fa ribaltare
+Uno che fa sci d'acqua e non si alza
+Uno che sale sul banana boat e vola in acqua
+Uno che fa la scalata e guarda giù
+Uno che cammina in montagna e ha le vesciche
+Uno che si perde nel bosco e cerca il nord
+Uno che accende un fuoco strofinando due legnetti
+Uno che dorme in tenda e sente un orso
+Uno che pesca nel lago e si addormenta
+Uno che fa il primo giro sulla neve con lo snowboard
+Uno che va sulla slitta e non riesce a frenare
+Uno che fa una palla di neve e la riceve in faccia
+Uno che si scalda le mani dopo una giornata sulla neve
+Uno che entra in sauna e non resiste
+Uno che si tuffa in una vasca di acqua gelata
+Uno che fa yoga e non riesce a toccarsi i piedi
+Uno che fa pilates e si addormenta sul tappetino
+Uno che sale sul tapis roulant che va troppo veloce
+Uno che fa trazioni e resta appeso
+Uno che si fa il selfie in palestra davanti allo specchio
+Uno che fa la gara di braccio di ferro contro un bambino e perde
+Uno che corre i cento metri e si strappa
+Uno che fa salto in alto e porta via l'asticella
+Uno che lancia il martello e gira troppo
+Uno che gioca a golf e non prende mai la pallina
+Uno che gioca a bowling e la palla gli resta attaccata al dito
+Uno che gioca a freccette e colpisce il muro
+Uno che gioca a biliardo e strappa il panno
+Uno che tira i rigori contro un portiere invisibile
+Uno che fa i palleggi davanti a tutti e la palla scappa
+Uno che fa il tifo allo stadio con la bandiera
+Uno che guarda la partita e non può esultare perché dorme il bimbo
+Uno che fa la ola da solo allo stadio
+Calciatore che segna e si toglie la maglia
+Calciatore che si rotola a terra per un fallo inesistente
+Portiere che si tuffa dalla parte sbagliata
+Allenatore che si dispera in panchina
+Arbitro che corre all'indietro e cade
+Tennista che lancia la racchetta per rabbia
+Pallavolista che fa un muro e prende la palla in faccia
+Cestista che schiaccia e resta appeso al canestro
+Nuotatore che fa la virata e sbatte la testa
+Pattinatrice artistica che fa la trottola
+Sciatore che fa lo slalom tra i paletti
+Ciclista del Giro che arriva in cima allo Stelvio
+Pilota di MotoGP che piega in curva
+Pilota di rally che sbaglia curva
+Fantino che cade dal cavallo al traguardo
+Pugile che si difende con la guardia alta
+Lottatore di sumo che si prepara al combattimento
+Ninja che cammina sul tetto in silenzio
+Samurai che taglia una mela al volo
+Arciere che fa centro
+Schermidore che vince e si toglie la maschera
+Paracadutista che apre il paracadute
+Base jumper che si lancia da una montagna
+Astronauta che fluttua e non riesce a fermarsi
+Palombaro che cammina sul fondo del mare
+Minatore che scava in una galleria
+Taglialegna che grida "albero!"
+Pescatore d'altura che lotta con un pesce spada
+Contadino che zappa sotto il sole
+Apicoltore attaccato dalle api
+Spazzino che pulisce dopo il carnevale
+Benzinaio che lava il vetro della macchina
+Meccanico sotto la macchina che perde olio
+Gommista che gonfia troppo una gomma
+Panettiere che sforna il pane all'alba
+Pasticcere che decora una torta con la sac à poche
+Gelataio che fa una pallina perfetta
+Macellaio che taglia una bistecca enorme
+Pescivendolo che urla le offerte al mercato
+Fruttivendolo che lancia le arance
+Barista che fa un cocktail lanciando lo shaker
+Sommelier che annusa il vino e fa le smorfie
+Cameriere che porta tre piatti per braccio
+Cuoco giapponese che taglia il sushi a velocità folle
+Pizzaiolo che inforna con la pala
+Chef che assaggia e butta via tutto
+Dentista che chiede "fa male?" mentre trapana
+Chirurgo che si infila i guanti
+Infermiere che misura la febbre
+Veterinario che visita un pappagallo
+Farmacista che non capisce la ricetta del medico
+Ottico che fa leggere le lettere al paziente
+Parrucchiere che asciuga i capelli con la spazzola
+Estetista che fa la ceretta strappando forte
+Sarto che prende le misure con lo spillo in bocca
+Calzolaio che martella la suola
+Orologiaio con la lente sull'occhio
+Gioielliere che controlla un diamante
+Pittore che dipinge un ritratto e lo cancella
+Scultore che scolpisce un blocco di marmo
+Fotografo che fa sorridere un neonato
+Regista che grida "azione!" e "stop!"
+Attore che muore in scena in modo esagerato
+Cantante lirico che stona la nota alta
+Rockstar che spacca la chitarra sul palco
+Batterista scatenato in un assolo
+Pianista che suona un pezzo velocissimo
+Violinista che suona con passione sul Titanic
+Direttore d'orchestra che si agita troppo
+DJ che mette la musica in discoteca
+Ballerino di tip tap
+Ballerino di breakdance che gira sulla schiena
+Ballerina di danza del ventre
+Ballerino di flamenco che batte i piedi
+Ballerino di samba al carnevale di Rio
+Coppia che balla il valzer da sola
+Mimo che sale una scala invisibile
+Mimo che cammina controvento
+Giocoliere che fa roteare i birilli
+Mangiafuoco al circo
+Uomo forzuto che solleva un bilanciere enorme
+Clown che si prende una torta in faccia
+Contorsionista che si infila in una scatola
+Trapezista che vola e afferra la sbarra
+Domatore di serpenti che suona il flauto
+Cartomante che legge il futuro nella sfera di cristallo
+Prete che benedice le case con l'acqua santa
+Sposa che si fa la foto col velo che vola
+Sposo che aspetta all'altare e la sposa non arriva
+Babbo Natale che si allaccia la cintura dopo cena
+Befana che vola sulla scopa nel vento
+Cupido che sbaglia mira
+Fata che agita la bacchetta e non succede niente
+Strega che mescola la pozione nel calderone
+Mago che fa sparire una moneta e non la ritrova
+Pirata che guarda col cannocchiale
+Pirata che cammina sull'asse sopra gli squali
+Cavaliere che sguaina la spada e la perde
+Re che dà ordini dal trono
+Regina che saluta la folla dalla carrozza
+Principessa che bacia il rospo
+Giullare che fa ridere il re
+Gladiatore che saluta l'imperatore
+Legionario romano che marcia
+Uomo delle caverne che dipinge sulla parete
+Esploratore nella giungla col machete
+Archeologo che scava con il pennello
+Detective che cerca impronte con la lente
+Agente segreto che si muove tra i laser
+Ladro che scassina una serratura
+Carcerato che scava un tunnel col cucchiaio
+Sentinella che fa la guardia sotto la pioggia
+Soldato che striscia sotto il filo spinato
+Astronauta che pianta la bandiera
+Alieno che scende dall'astronave
+Robot che fa le pulizie di casa
+Zombie che esce dalla tomba
+Mummia che si srotola
+Vampiro che esce dalla bara
+Lupo mannaro che ulula alla luna piena
+Fantasma che trascina le catene
+Frankenstein che fa i primi passi
+Supereroe che vola sopra la città
+Uomo invisibile che viene scoperto
+Tarzan che si lancia con la liana
+Gatto che si stiracchia al sole
+Gatto che si lava con la zampa
+Gatto spaventato con la schiena ad arco
+Cane che scava una buca in giardino
+Cane che fa il bagno nella pozzanghera
+Cane che vede il postino
+Cane che aspetta il padrone dietro la porta
+Criceto che si riempie le guance
+Coniglio che salta nel prato
+Pappagallo che si fa le coccole allo specchio
+Gallo che canta all'alba
+Papera che cammina dondolando
+Pinguino che cova l'uovo sui piedi
+Foca che bilancia una palla sul naso
+Tricheco che si sdraia sullo scoglio
+Orso che pesca un salmone nel fiume
+Orso polare che scivola sul ghiaccio
+Lupo che segue una pista
+Volpe che si avvicina al pollaio
+Leone che si sveglia e sbadiglia
+Tigre che si prepara all'agguato
+Ghepardo che corre a tutta velocità
+Gorilla che si batte il petto
+Scimpanzé che lancia le banane
+Elefante che si spruzza l'acqua
+Ippopotamo che apre la bocca enorme
+Rinoceronte che carica
+Coccodrillo che aspetta immobile e poi scatta
+Serpente che striscia e tira fuori la lingua
+Camaleonte che cattura un insetto
+Tartaruga che si chiude nel guscio
+Rana che salta da una ninfea all'altra
+Pesce rosso nella boccia
+Squalo che gira intorno a una barca
+Delfino che salta fuori dall'acqua
+Polpo che spruzza l'inchiostro
+Medusa che si muove nell'acqua
+Granchio che scappa di lato
+Aragosta nella pentola
+Aquila che plana e cattura una preda
+Pellicano che apre il becco
+Colibrì che vola fermo davanti a un fiore
+Picchio che batte sul tronco
+Gufo che fa la guardia di notte
+Pavone che si pavoneggia
+Struzzo che corre
+Fenicottero che si gratta con una zampa
+Formica che trasporta una foglia enorme
+Ape che fa la danza
+Zanzara che punge e scappa
+Mosca che sbatte contro il vetro
+Ragno che scende dal filo
+Bruco che si trasforma in farfalla
+Lumaca che si ritira nel guscio
+Bradipo che si appende al ramo
+Koala che mangia l'eucalipto
+Panda che mangia il bambù
+Canguro che salta con il piccolo nel marsupio
+Giraffa che mangia dall'albero più alto
+Cammello che si inginocchia
+Lama che sputa
+Scoiattolo che rosicchia una noce
+Talpa che esce dalla terra
+Pipistrello appeso a testa in giù
+Toro che vede rosso
+Mucca che mastica e guarda il treno
+Pecora che non vuole essere tosata
+Maiale che si rotola nel fango
+Cavallo che si impenna
+Asino che non vuole muoversi
+★Ansia da esame
+★Nostalgia di casa
+★Il colpo della strega
+★La febbre a quaranta
+★Mal di denti
+★Crampi alla pancia
+★Gli occhi che si chiudono dal sonno
+★Il raffreddore
+★Il solletico
+★La pelle d'oca
+★Il formicolio alla gamba
+★Il dejà vu
+★La gelosia
+★L'imbarazzo
+★La vergogna
+★L'invidia
+★La noia
+★La sorpresa
+★L'ispirazione
+★L'innamoramento
+★Il ritardo
+★La fretta
+★Il terremoto
+★L'arcobaleno
+★La pioggia che cade
+★Il tramonto
+★L'eclissi di sole
+★Il vento forte
+★La nebbia fitta
+★La grandine
+★Il fulmine
+★La neve che cade
+★La marea che sale
+★Il big bang
+★La gravità
+★L'evoluzione dell'uomo
+★La fotosintesi
+★Un buco nero
+★Il wi-fi che non prende
+★L'aggiornamento del telefono
+★Il virus nel computer
+★Lo spoiler
+★Il caricamento infinito
+★Lo sciopero dei treni
+★Il cambio di stagione
 ★Fare il passo più lungo della gamba
-★Prendere fischi per fiaschi
-★Avere le mani bucate
-★Cercare un ago in un pagliaio
-★Essere al settimo cielo
-★Tirare la cinghia
-★Fare orecchie da mercante
-★Mettere il carro davanti ai buoi
-★Rompere le uova nel paniere
-★Non vedere l'ora
-★Avere la luna storta
-★Il pesce d'aprile
-★La crisi di mezza età
-★Il colpo di fulmine
-★L'ora legale
-★Il cambio di stagione nell'armadio
-★Il Ferragosto in autostrada
-★Il caldo afoso di luglio
-★La nebbia in pianura
-★La pennichella dopo pranzo
-★Il dopo sbornia
-★La paura del dentista
-★Il terremoto`;
+★Avere la testa tra le nuvole
+★Cadere dalla padella nella brace
+★Avere la coda di paglia
+★Rompere il ghiaccio
+★Cercare il pelo nell'uovo
+★Fare la gatta morta
+★Essere in alto mare
+★Avere le mani in pasta
+★Mettere le mani avanti
+★Restare con un pugno di mosche
+★Fare il pesce in barile
+★Avere un chiodo fisso
+★Essere al verde
+★Andare a gonfie vele
+★Prendere lucciole per lanterne
+★Il gioco del silenzio`;
 
-const P2=`Vigile che multa uno che giura di essersi fermato un minuto
-Nonna che pizzica la guancia al nipote che scappa
-Mamma che sveglia il figlio per la scuola e lui non si alza
-Papà che insegna al figlio ad andare in bici senza rotelle
-Suocera che assaggia il sugo della nuora e storce il naso
-Coppia che litiga su chi deve guidare al ritorno dalla cena
-Fidanzati che si fanno il selfie e lui chiude sempre gli occhi
-Lui che chiede la mano e lei scappa
-Due vicini di ombrellone che litigano per la sdraio
-Due in coda all'autogrill che vogliono l'ultimo panino
-Due in macchina che cantano a squarciagola in autostrada
-Due vicini di posto in aereo che si contendono il bracciolo
-Due che portano un divano su per le scale strette
-Due che piegano un lenzuolo matrimoniale
-Due che si passano un neonato che piange
-Due che montano una tenda nel vento
-Due che giocano a briscola e uno bara
-Due anziani al bar che giocano a carte e litigano
-Due che fanno braccio di ferro al bar
-Due che ballano il tango e si pestano i piedi
-Due che fanno la gara a chi resiste senza ridere
-Due che fanno la battaglia di cuscini
-Due che si scontrano girando l'angolo e cadono le buste
-Due che si salutano e scoprono di non conoscersi
-Due che spingono la macchina in salita
-Due in tandem e quello dietro non pedala
-Due in pedalò al largo che si accorgono di non avere più forze
-Due sullo stesso slittino che si ribalta
-Barbiere che fa la barba a un cliente che non sta fermo
-Dentista e paziente che morde
-Infermiera che fa la puntura a uno che ha paura degli aghi
-Medico che controlla i riflessi col martelletto
-Parrucchiera che fa la piega a una cliente che chiacchiera troppo
-Tatuatore e cliente che non sopporta il dolore
-Massaggiatore e cliente che soffre il solletico
-Istruttore di guida con l'allievo che sbaglia tutto
-Istruttore di sci con l'allievo che va dritto
-Personal trainer che sprona uno che fa gli addominali
-Maestro di karate con l'allievo goffo
-Allenatore che grida istruzioni al portiere
-Rigore: chi tira e il portiere
-Pugili sul ring con l'arbitro che li separa
-Partita a ping pong velocissima
-Partita a scacchi in cui uno perde la pazienza
-Cameriere che versa il vino e il cliente lo rimanda indietro
-Cliente indeciso dal gelataio con la fila dietro
-Commesso che chiude la zip di un vestito troppo stretto
-Venditore di auto che convince un cliente scettico
-Venditore ambulante che insegue un turista in spiaggia
-Fotografo di matrimoni e sposa che non sorride mai
-Pittore e modella che non sta ferma
-Giornalista che intervista un calciatore dopo la partita
-Poliziotto che fa l'alcol test a uno che barcolla
-Ladro e guardia notturna che si addormenta
-Due ladri che aprono una cassaforte
-Due spie che si passano un messaggio segreto
-Detective che interroga un sospettato che suda
-Contadino che munge una mucca che scalcia
-Pescatore e pesce che si dimena all'amo
-Pastore e pecora che scappa sempre
-Padrone che addestra un cane testardo
-Cane che riporta la pallina e non la molla
-Gatto e topo che si inseguono
-Domatore e leone che non obbedisce
-Cowboy e cavallo imbizzarrito
-Fantino e cavallo che si rifiuta di saltare
-Mago che sega in due l'assistente
-Ipnotizzatore che convince uno di essere una gallina
-Burattinaio e burattino che si ribella
-Ventriloquo e pupazzo che dice cose imbarazzanti
-Chirurgo e assistente che passa gli attrezzi sbagliati
-Scienziato e mostro che si sveglia
-Archeologo che apre il sarcofago e la mummia esce
-Vampiro che morde una vittima che si difende con l'aglio
-Babbo Natale con un bambino sulle ginocchia che piange
-Biancaneve e la strega con la mela
-Cappuccetto Rosso e il lupo travestito da nonna
-Geppetto che costruisce Pinocchio
-Romeo che canta sotto il balcone di Giulietta
-Lilli e il Vagabondo con gli spaghetti
-Due astronauti che camminano sulla Luna
-Due naufraghi che vedono una nave
-Due sub che si parlano a gesti e non si capiscono
-Due alpinisti in cordata
-Due bambini che si contendono l'altalena
-Uno che fa lo specchio dell'altro
-Gemelli che si muovono in perfetta sincronia
-Uno che dorme e l'altro gli disegna i baffi
-★Domanda e risposta
-★Calamita e chiodo
-★Lucchetto e chiave
-★Ago e filo
-★Spina e presa
-★Fulmine e tuono
-★Martello e chiodo
-★Ombrello e vento
-★Sole e luna che si danno il cambio
-★Buio e luce`;
-
-const P3=`Matrimonio al sud con la nonna che balla la tarantella
-Pranzo della domenica con il nonno che si addormenta a tavola
-Cena di Natale con il cugino che parla solo di politica
-Famiglia al mare con l'ombrellone che vola via
-Famiglia in macchina col bambino che chiede "quanto manca?"
-Foto di famiglia con l'autoscatto
-Due genitori e il figlio che rientra tardi di nascosto
-Sposi e prete che sbaglia i nomi
-Lui, lei e la suocera che si siede in mezzo
-Tre amici al bar che commentano la partita
-Tre tifosi allo stadio al gol all'ultimo minuto
-Rigore: tiratore, portiere e arbitro che fa ripetere
-Allenatore, calciatore e arbitro che lo espelle
-Tre amici che spingono la macchina e la superano
-Tre che montano una tenda che vola via
-Tre in un ascensore bloccato
-Tre in macchina all'autolavaggio col finestrino aperto
-Tre sulle montagne russe al giro della morte
-Tre in canoa nelle rapide
-Tre in gondola e il gondoliere che canta
-Tre turisti che si perdono a Venezia
-Tre che fanno la piramide umana in spiaggia
-Tre che ballano la macarena al villaggio
-Trenino di Capodanno
-Gara di limbo in spiaggia
-Partita a Twister
-Corsa coi sacchi alla sagra
-Tiro alla fune con uno che molla
-Staffetta col testimone che cade
-Bob a tre che sbaglia la partenza
-Pit stop in Formula 1
-Due rapinatori e la vecchietta che li picchia con la borsa
-Due poliziotti e un ladro che scappa sui tetti
-Interrogatorio col poliziotto buono e quello cattivo
-Dentista, assistente e paziente che morde entrambi
-Sala parto con il papà che sviene
-Pronto soccorso con un paziente con la pentola in testa
-Veterinario, padrone e cane che non vuole la puntura
-Professore, studente che copia e compagno che suggerisce
-Cameriere, cliente e cuoco che urla dalla cucina
-Commessa, cliente e marito che aspetta sbuffando
-Hostess, passeggero che ha paura e pilota in turbolenza
-Vigile, ciclista e pedone col telefono
-Fotografo, sposa e suocera che si mette sempre in mezzo
-Barbiere, cliente e bambino che gioca con le forbici
-Telegiornale con il conduttore, l'inviato e il meteo
-Quiz in TV con il conduttore e due concorrenti
-Talent show con un concorrente stonato e due giudici
-Concerto con cantante, chitarrista e fan che sale sul palco
-Orchestra con direttore, violinista e uno ai piatti
-Mago, assistente e volontario che sparisce davvero
-Circo con domatore, leone e pagliaccio
-Tre porcellini e il lupo che soffia
-Cappuccetto Rosso, il lupo e il cacciatore
-Biancaneve e due nani che vanno al lavoro
-Babbo Natale, la renna e un elfo
-I Re Magi che seguono la stella
-Robin Hood che deruba un ricco davanti allo sceriffo
-I tre moschettieri contro una guardia
-Vampiro, vittima e cacciatore di vampiri
-Due zombie che inseguono un sopravvissuto
-Alieno che rapisce una mucca davanti al contadino
-Tre astronauti che sbarcano su Marte
-Tre traslocatori con un pianoforte su per le scale
-Tre pompieri con un idrante che impazzisce
-★Semaforo rosso, giallo e verde
-★Sasso, carta e forbice
-★Passato, presente e futuro
-★Le tre scimmie: non vedo, non sento, non parlo
-★Vulcano che erutta e paese che scappa
-★Il ciclo dell'acqua
+const P2=`Mamma che sveglia il figlio che finge di avere la febbre
+Papà che insegna al figlio a fare la barba
+Papà che insegna alla figlia a guidare
+Nonno che insegna al nipote a giocare a bocce
+Nonna che insegna alla nipote a fare i tortellini
+Suocera che controlla la polvere sui mobili della nuora
+Fratelli che litigano per l'ultima fetta di torta
+Fratelli che si contendono il bagno la mattina
+Coppia che si prepara per uscire e lei non è mai pronta
+Coppia che litiga per il termostato
+Coppia che litiga su chi ha preso più coperta
+Coppia che balla lento al matrimonio di amici
+Coppia che fa la spesa e lui mette nel carrello solo schifezze
+Fidanzati che si salutano alla stazione come in un film
+Fidanzati che si fanno una foto romantica e passa un ciclista
+Lei che insegna a lui a ballare la salsa
+Lui che fa una serenata stonata a lei
+Lui che prepara la cena romantica e brucia tutto
+Primo appuntamento al cinema con il bracciolo conteso
+Due amiche che si truccano a vicenda
+Due amici che si fanno lo scherzo della sedia tolta
+Due amici che fanno la gara di rutti
+Due amici che mangiano la stessa pizza e litigano per i bordi
+Due amici che si sfidano a chi mangia il peperoncino più piccante
+Due amici che fanno il gioco della bottiglia
+Due amici che sollevano il divano per cercare le chiavi
+Due coinquilini che si contendono l'ultimo rotolo di carta igienica
+Due coinquilini che litigano su chi lava i piatti
+Due vicini che si spiano dalla finestra
+Due vicini che litigano per il rumore
+Due sconosciuti che vogliono lo stesso taxi
+Due sconosciuti che si abbracciano per sbaglio
+Due che vanno in tandem e quello davanti frena di colpo
+Due che vanno in canoa e uno rema al contrario
+Due che vanno in risciò e quello che pedala è stremato
+Due su una moto con quello dietro terrorizzato
+Due che salgono su una scala allungabile
+Due che dipingono una parete e si sporcano a vicenda
+Due che trasportano una lastra di vetro
+Due che montano un armadio dell'IKEA
+Due che gonfiano una piscina gonfiabile
+Due che tirano su una tenda da campeggio
+Due che fanno l'altalena a bilico
+Due che fanno la corsa a tre gambe
+Due che saltano la corda insieme
+Due che giocano a battimuro
+Due che giocano a morra cinese
+Due che giocano a pari o dispari
+Due che giocano a tris su un foglio immaginario
+Due che giocano a Twister
+Due che giocano a tennis
+Due che giocano a badminton col vento
+Due che giocano a beach volley
+Due che giocano a racchettoni in spiaggia
+Due che giocano a scacchi
+Due che giocano a carte e uno sbircia
+Due che giocano ai videogiochi sul divano
+Due che fanno la lotta coi cuscini
+Due che fanno una gara di sguardi
+Due che fanno una gara di bolle di sapone
+Due che fanno una gara di flessioni
+Due che fanno una gara di ballo
+Due che fanno una gara di braccio di ferro coi piedi
+Due che fanno il tiro alla fune
+Due che scherzano e uno cade in piscina vestito
+Due che fanno un duello con le spade laser
+Due che fanno un duello di pistole al tramonto
+Due cavalieri che fanno un duello a cavallo
+Due spadaccini in un duello con le spade
+Due lottatori di wrestling
+Due karateki che si salutano prima dell'incontro
+Due ballerini di tango argentino
+Due ballerini di liscio
+Due pattinatori sul ghiaccio
+Due sincronette in piscina
+Due trapezisti che si lanciano
+Due acrobati che fanno la colonna
+Due mimi che si specchiano
+Due statue viventi che si muovono di nascosto
+Due turisti che guardano la cartina e litigano
+Due turisti che provano a ordinare in cinese
+Due turisti che si fotografano davanti al Colosseo
+Due che fanno l'aperitivo e brindano
+Due ubriachi che si sorreggono a vicenda
+Due che russano nella stessa stanza
+Due che si svegliano nel letto sbagliato
+Due che giocano a nascondino
+Due che giocano a guardie e ladri
+Due che giocano a mosca cieca
+Due bambini che fanno il bagno nella vasca
+Due bambini che si contendono un giocattolo
+Due bambini che fanno la pipì contro un albero
+Due bambini che fanno le facce buffe
+Mamma che imbocca un neonato con l'aeroplanino
+Mamma che fa ruttare il neonato
+Papà che cambia il pannolino per la prima volta
+Babysitter che cerca di far dormire un bambino
+Maestra che sgrida uno studente che chiacchiera
+Professore che interroga e lo studente cerca aiuto
+Bidello che scopre due studenti che fumano
+Allenatore che fa fare le flessioni a un calciatore
+Istruttore di nuoto che insegna a galleggiare
+Istruttore di yoga e allievo che non si piega
+Istruttore di tiro con l'arco e allievo pericoloso
+Istruttore di paracadutismo e allievo che non vuole saltare
+Guida alpina e cliente che ha paura del vuoto
+Guida turistica e turista che si perde
+Hostess e passeggero che non vuole spegnere il telefono
+Pilota e passeggero che vuole guidare l'aereo
+Controllore e passeggero senza biglietto
+Tassista e cliente che vuole andare più veloce
+Vigile che dirige il traffico e un'auto che lo ignora
+Poliziotto che fa il controllo dei documenti
+Poliziotto che insegue un ladro
+Carabiniere che ferma uno in bici senza luci
+Giudice che batte il martelletto contro l'imputato
+Avvocato che fa l'arringa e il giudice dorme
+Dottore e paziente che non vuole aprire la bocca
+Dottore che ascolta il respiro con lo stetoscopio
+Dentista che fa sciacquare la bocca al paziente
+Oculista che fa leggere le lettere al paziente
+Chirurgo e infermiere che asciuga il sudore
+Infermiera che fa il prelievo e il paziente sviene
+Fisioterapista che fa male al paziente
+Massaggiatore che cammina sulla schiena del cliente
+Estetista che fa la ceretta al cliente che urla
+Parrucchiere che fa lo shampoo e schizza tutto
+Barbiere che fa la barba con il rasoio
+Sarto che fa provare un vestito pieno di spilli
+Commesso che convince il cliente a comprare
+Cassiere e cliente che paga coi buoni pasto
+Cameriere che prende l'ordinazione e il cliente cambia idea
+Cameriere che porta il conto e il cliente sviene
+Cuoco che insegna a impastare la pizza
+Pizzaiolo e cliente che vuole l'ananas
+Barista che prepara il caffè e il cliente ha fretta
+Gelataio e bambino che vuole tutti i gusti
+Venditore di tappeti e turista che contratta
+Fotografo che fa la foto di classe
+Fotografo e modella che posa in modo strano
+Regista che fa ripetere la scena all'attore
+Truccatore che prepara un attore per un film horror
+Intervistatore e cantante famoso
+Giornalista che insegue un politico con il microfono
+Presentatore che annuncia il vincitore
+Prestigiatore che fa la levitazione
+Mago e volontario che sale sul palco
+Ipnotizzatore che fa dormire qualcuno
+Domatore che fa saltare la tigre nel cerchio
+Ammaestratore che fa ballare un orso
+Contadino che rincorre la gallina
+Pastore che porta la pecora in spalla
+Padrone che porta a spasso il cane che tira
+Padrone che fa il bagno al cane
+Padrone che cerca di dare la pillola al gatto
+Bambino che porta il cane dal veterinario
+Veterinario che visita un cavallo
+Cowboy che prende un vitello col lazo
+Toreador e toro
+Pescatore che tira la rete con un pesce gigante
+Bagnino che salva una persona che finge di affogare
+Sub e polpo che gli ruba la maschera
+Esploratore e indigeno che si capiscono a gesti
+Cacciatore e preda che si nasconde
+Guardia e ladro che si nasconde dietro un albero
+Spia e spia che si scambiano una valigetta
+Detective e assassino nel salotto
+Prigioniero e guardia che si addormenta
+Re e servitore che gli porta il cibo
+Regina e cortigiano che fa l'inchino
+Cavaliere che salva la principessa dal drago
+Principe che mette la scarpetta a Cenerentola
+Bella e Bestia che cenano insieme
+Biancaneve che fa le pulizie con un nano
+Il gatto con gli stivali e il re
+Pinocchio e il gatto e la volpe
+Peter Pan e Capitan Uncino che si sfidano
+Aladino e il genio della lampada
+Tarzan e Jane sull'albero
+Dracula che morde il collo di una ragazza
+Il dottor Frankenstein e il mostro
+Due alieni che studiano un telefono
+Due robot che si innamorano
+Due dinosauri che combattono
+Due scimmie che si spulciano
+Due gatti che si azzuffano
+Due cani che si annusano
+Due pinguini che si corteggiano
+Due cervi che combattono con le corna
+Due galli da combattimento
+Due api che si incontrano su un fiore
+Cane che rincorre il gatto su un albero
+Gatto che caccia un topo
+Uccello che dà il verme al pulcino
+Orso e alveare di api
+Leone e domatore con la frusta
+Pescatore e squalo
+Cacciatore e coniglio
+Volpe e corvo con il formaggio
+Lepre e tartaruga alla gara
+Cicala e formica
 ★Lancette dell'orologio
-★Popcorn che scoppiano in padella`;
+★Martello e chiodo
+★Penna e foglio
+★Ago e filo
+★Chiave e serratura
+★Pistola e bersaglio
+★Arco e freccia
+★Fiammifero e candela
+★Sole e girasole
+★Vento e aquilone
+★Onda e scoglio
+★Pioggia e ombrello
+★Calamita e ferro
+★Spina e presa
+★Tostapane e fetta di pane
+★Forbice e carta
+★Ponte levatoio
+★Specchio rotto
+★Eco nella valle
+★Altalena`;
+
+const P3=`Matrimonio con prete, sposo e sposa che dice no
+Matrimonio con gli sposi e il fotografo che li fa stare in posa
+Battesimo con prete, mamma e neonato che urla
+Funerale con il morto che si alza dalla bara
+Pranzo di Natale con la nonna, il nonno e il nipote che non mangia
+Cena di famiglia con il figlio che presenta la fidanzata
+Famiglia che guarda la partita e il papà che si arrabbia
+Famiglia in vacanza col camper che si guasta
+Famiglia al campeggio con la tenda che crolla
+Famiglia al mare con il figlio che si perde
+Famiglia al supermercato con il bambino che fa i capricci
+Due genitori che insegnano al figlio a camminare
+Parto in casa con l'ostetrica e il papà agitato
+Tre amici che vanno al ristorante e nessuno vuole pagare
+Tre amici che fanno l'aperitivo e brindano
+Tre amici al karaoke con uno stonato
+Tre amici in discoteca che ballano
+Tre amici che fanno una foto di gruppo con l'autoscatto
+Tre amici in auto che cantano a squarciagola
+Tre amici in auto con il navigatore che li porta nel campo
+Tre amici che spingono una macchina in panne
+Tre amici che montano un mobile senza istruzioni
+Tre amici che fanno trasloco con un armadio enorme
+Tre amici che si perdono in montagna
+Tre amici che campeggiano e sentono un rumore
+Tre amici che si raccontano storie di paura col fuoco
+Tre amici al parco giochi che si contendono lo scivolo
+Tre amici sulle montagne russe
+Tre amici sul tagadà
+Tre amici sull'autoscontro
+Tre amici nella casa degli specchi
+Tre amici sul gommone nelle rapide
+Tre amici in pedalò in mezzo al mare
+Tre amici che fanno la piramide umana
+Tre amici che giocano a palla avvelenata
+Tre amici che giocano a calcio e uno fa il portiere
+Tre amici che giocano a pallavolo
+Tre amici che giocano a basket due contro uno
+Tre amici che giocano a carte e uno vince sempre
+Tre amici che giocano a nascondino
+Tre amici che giocano a rubabandiera
+Tre amici che fanno la corsa coi sacchi
+Tre amici che fanno la staffetta
+Tre amici che fanno il tiro alla fune
+Tre amici che fanno il trenino
+Tre amici che ballano la macarena
+Tre amici che ballano il Ballo del qua qua
+Tre amici che ballano la danza della pioggia
+Tre amici che fanno un balletto di TikTok
+Tre amici che fanno una band
+Tre amici che fanno il coro della chiesa
+Tre amici che fanno nuoto sincronizzato
+Tre amici che fanno ginnastica artistica
+Tre amici che fanno aerobica
+Tre amici che fanno yoga
+Tre amici che fanno sollevamento pesi
+Tre amici che fanno il bob
+Tre amici che fanno canottaggio
+Tre amici che fanno la scalata in cordata
+Tre amici che si lanciano col paracadute
+Tre amici in un ascensore che si ferma
+Tre amici che entrano in una casa infestata
+Tre amici in una stanza buia con un rumore
+Tre amici sul treno che dormono uno sull'altro
+Tre amici in aereo durante la turbolenza
+Tre amici in barca durante la tempesta
+Tre amici naufraghi su un'isola deserta
+Tre amici astronauti nella navicella
+Tre amici in sottomarino
+Tre amici in fila al concerto
+Tre amici in fila alla posta
+Tre amici in sala d'attesa dal dentista
+Tre amici dal parrucchiere sotto il casco
+Tre amici al cinema che mangiano i popcorn
+Tre amici al museo davanti a un quadro moderno
+Tre amici allo zoo davanti alla gabbia dei leoni
+Tre amici allo stadio quando segna la squadra
+Tre amici al mercato che contrattano
+Tre amici in palestra che si sfidano
+Tre amici in piscina che fanno a gara
+Tre amici in spiaggia che fanno il castello di sabbia
+Tre amici che sciano e uno cade
+Tre amici che pattinano tenendosi per mano
+Tre amici che fanno la guerra con le palle di neve
+Tre amici che costruiscono un pupazzo di neve
+Tre amici che fanno il bagno in un lago gelato
+Tre amici che fanno il bagno di notte nudi e arriva qualcuno
+Tre amici che spaventano un quarto amico invisibile
+Tre ladri che rapinano una banca
+Tre ladri che aprono una cassaforte
+Due poliziotti che arrestano un ladro
+Due poliziotti e un sospettato all'interrogatorio
+Due guardie e un prigioniero che scappa
+Due rapitori e un ostaggio che non sta zitto
+Medico, infermiere e paziente in sala operatoria
+Dentista, assistente e paziente che morde
+Veterinario, padrone e cane agitato
+Due infermieri che trasportano un paziente sulla barella
+Tre pompieri che spengono un incendio
+Tre pompieri che salvano un gatto sull'albero
+Tre soldati che marciano
+Tre soldati in trincea
+Tre cowboy al saloon
+Tre pirati che trovano il tesoro
+Tre marinai che issano le vele
+Tre minatori che scavano
+Tre muratori che costruiscono un muro
+Tre contadini che vendemmiano
+Tre cuochi in una cucina caotica
+Tre camerieri che servono a un matrimonio
+Tre ballerine del Moulin Rouge
+Tre cantanti in un trio
+Tre musicisti di strada
+Tre direttori d'orchestra che litigano
+Tre giudici di un talent show
+Tre giornalisti che inseguono un vip
+Tre turisti giapponesi che fotografano tutto
+Tre turisti che si perdono a Roma
+Tre scienziati che fanno un esperimento che esplode
+Tre astronauti che sbarcano sulla Luna
+Tre alieni che atterrano in un campo
+Tre zombie che inseguono un umano
+Tre vampiri che si svegliano
+Tre fantasmi che spaventano qualcuno
+Tre streghe intorno al calderone
+Tre maghi che fanno una magia insieme
+Tre re magi che portano i doni
+Babbo Natale, una renna e un elfo
+I tre porcellini e il lupo
+Cappuccetto Rosso, il lupo e il cacciatore
+Biancaneve e due nani
+Cenerentola e le sorellastre
+Robin Hood, Little John e lo sceriffo
+I tre moschettieri che si salutano con le spade
+Romeo, Giulietta e il padre di lei
+Il gatto, la volpe e Pinocchio
+★Semaforo che cambia colore
+★Sasso, carta e forbice
+★Le tre scimmie: non vedo, non sento, non parlo
+★Passato, presente e futuro
+★Popcorn che scoppiano
+★Lavatrice in centrifuga
+★Fabbrica con la catena di montaggio
+★Orologio a cucù
+★Vulcano che erutta
+★Tornado che spazza via tutto
+★Fuochi d'artificio
+★Arcobaleno
+★Treno a vapore
+★Flipper
+★Domino che cade`;
 
 const POOL={1:P1,2:P2,3:P3};
 for(const k in POOL)POOL[k]=POOL[k].split("\n").map(s=>s.trim()).filter(Boolean);
 
 /* ================= STATO ================= */
-const KEY="mima-mvf-v2";const POOLV=4;
+const KEY="mima-mvf-v2";const POOLV=5;
 const DEFT=[["Davide","Gabri","Matti","Filo"],["Fabi","Samantha","Alice"]];
 const DEFN=[["🦍","Maschi"],["👑","Femmine"]];
 const PTS={ok:2,ko:-1,void:0};
@@ -486,9 +940,13 @@ function sGo(){beep(660,.12,0,"triangle",.3);beep(660,.12,.25,"triangle",.3);bee
 function sClick(){beep(800,.05,0,"triangle",.15)}
 
 /* ================= LOGICA ================= */
-function pickOpts(m,n,excl=[]){let left=POOL[m].filter(x=>!S.used[m].includes(x)&&!excl.includes(x));
-  if(left.length<n){S.used[m]=[];left=POOL[m].filter(x=>!excl.includes(x));if(left.length<n)left=POOL[m].slice()}
-  return shuffle(left.slice()).slice(0,n)}
+function pickOpts(m,n,excl=[]){
+  // coda "meno viste": prima le frasi mai mostrate, poi quelle mostrate più tempo fa
+  const u=S.used[m];let o=shuffle(POOL[m].filter(x=>!u.includes(x)&&!excl.includes(x))).slice(0,n);
+  for(const x of u){if(o.length>=n)break;if(!excl.includes(x)&&!o.includes(x))o.push(x)}
+  for(const x of shuffle(POOL[m].slice())){if(o.length>=n)break;if(!o.includes(x))o.push(x)}
+  o.forEach(x=>{const i=u.indexOf(x);if(i>=0)u.splice(i,1);u.push(x)});
+  return shuffle(o)}
 function makeTurn(){
   const team=S.teams[S.turnTeam];const modes=[1,2,3].filter(m=>m<team.length);
   const mode=modes[Math.floor(Math.random()*modes.length)];
@@ -512,7 +970,7 @@ function resolve(ok){
   const t=S.turn;if(!t)return;stopTimer();
   const team=S.turnTeam;
   S.hist.push({id:Date.now()+Math.random(),team,mode:t.mode,mimers:t.mimers,guessers:t.guessers,item:t.item,res:ok?"ok":"ko"});
-  if(!S.used[t.mode].includes(t.item))S.used[t.mode].push(t.item);
+  {const u=S.used[t.mode],i=u.indexOf(t.item);if(i>=0)u.splice(i,1);u.push(t.item)}
   S.turn=null;S.turnTeam=1-team;
   toast(ok?"+2":"−1",ok?"var(--ok)":"var(--ko)");ok?sOk():sKo();if(ok)confetti(40);
   const a=score(0),b=score(1);
@@ -740,7 +1198,7 @@ function renderM(){
     <button class="btn ghost" onclick="A.rematch()">🔁 Ricomincia da 0 a 0</button>
     <button class="btn ghost" onclick="A.storico()">🧾 Storico e correzione punti</button>
     <button class="btn ghost" onclick="A.resetUsed()">♻️ Rimetti in gioco tutte le frasi</button>
-    <div class="mini" style="text-align:center">Frasi ancora nuove: ${left(1)} soliste · ${left(2)} in coppia · ${left(3)} a tre</div>
+    <div class="mini" style="text-align:center">Frasi mai uscite: ${left(1)} soliste · ${left(2)} in coppia · ${left(3)} a tre</div>
     <button class="btn ghost" onclick="A.toSetup()">🏠 Menu principale</button>
     <button class="btn ghost" onclick="A.close()">Chiudi</button></div>`}
   else if(modal.msg){h=`<h3>Ops</h3><p style="margin-bottom:14px">${esc(modal.msg)}</p><button class="btn" onclick="A.close()">OK</button>`}
